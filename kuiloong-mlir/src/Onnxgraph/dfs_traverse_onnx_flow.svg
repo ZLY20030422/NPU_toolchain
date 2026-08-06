@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-labelledby="title desc">
+  <title id="title">dfs_traverse_onnx Pipeline</title>
+  <desc id="desc">extra_re.py 中 dfs_traverse_onnx 的输入、处理顺序、模块依赖和输出产物框架图。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 26px sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px sans-serif; fill: #475569; }
+      .section { font: 700 15px sans-serif; fill: #334155; letter-spacing: 0; }
+      .box { stroke: #94a3b8; stroke-width: 1.2; filter: url(#softShadow); }
+      .input { fill: #ecfeff; stroke: #0891b2; }
+      .process { fill: #f0fdf4; stroke: #16a34a; }
+      .strategy { fill: #fff7ed; stroke: #ea580c; }
+      .codegen { fill: #eef2ff; stroke: #4f46e5; }
+      .output { fill: #fdf2f8; stroke: #db2777; }
+      .module { fill: #ffffff; stroke: #64748b; stroke-dasharray: 5 4; }
+      .boxTitle { font: 700 15px sans-serif; fill: #0f172a; }
+      .boxText { font: 13px sans-serif; fill: #334155; }
+      .small { font: 12px sans-serif; fill: #475569; }
+      .path { font: 12px monospace; fill: #334155; }
+      .arrow { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .thinArrow { stroke: #64748b; stroke-width: 1.3; fill: none; marker-end: url(#arrow); }
+      .dataArrow { stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrow); }
+      .note { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="960"/>
+
+  <text class="title" x="48" y="48">dfs_traverse_onnx 框架图</text>
+  <text class="subtitle" x="48" y="74">输入 ONNX slice，生成 KuiLoong DSL 与 graph_io.json；中间通过融合、DFS 常量导出、拓扑排序和 codegen 串联。</text>
+
+  <text class="section" x="54" y="126">输入</text>
+  <rect class="box input" x="48" y="142" width="210" height="118" rx="8"/>
+  <text class="boxTitle" x="66" y="170">调用参数</text>
+  <text class="boxText" x="66" y="196">model_path</text>
+  <text class="boxText" x="66" y="217">output_path</text>
+  <text class="boxText" x="66" y="238">check_model / func_name</text>
+  <text class="boxText" x="66" y="259">fusion_config</text>
+
+  <rect class="box input" x="48" y="292" width="210" height="98" rx="8"/>
+  <text class="boxTitle" x="66" y="320">文件输入</text>
+  <text class="path" x="66" y="346">sliceN.onnx</text>
+  <text class="path" x="66" y="370">fusion_rules.toml</text>
+
+  <text class="section" x="330" y="126">主处理顺序</text>
+
+  <rect class="box process" x="304" y="142" width="230" height="90" rx="8"/>
+  <text class="boxTitle" x="322" y="170">1. 输出准备</text>
+  <text class="boxText" x="322" y="196">_prepare_output(output_path)</text>
+  <text class="small" x="322" y="216">写临时 .py，成功后原子替换</text>
+
+  <rect class="box process" x="584" y="142" width="230" height="90" rx="8"/>
+  <text class="boxTitle" x="602" y="170">2. 加载与校验</text>
+  <text class="boxText" x="602" y="196">onnx.load(model_path)</text>
+  <text class="small" x="602" y="216">可选 onnx.checker.check_model</text>
+
+  <rect class="box process" x="864" y="142" width="280" height="90" rx="8"/>
+  <text class="boxTitle" x="882" y="170">3. ONNX 预处理</text>
+  <text class="boxText" x="882" y="196">prefix_all_node_op_types</text>
+  <text class="small" x="882" y="215">Gemm / Conv / Div</text>
+  <text class="small" x="882" y="230">-> Kui_Gemm / Kui_Conv / Kui_Div</text>
+
+  <path class="arrow" d="M 258 201 H 304"/>
+  <path class="arrow" d="M 534 187 H 584"/>
+  <path class="arrow" d="M 814 187 H 864"/>
+
+  <rect class="box strategy" x="304" y="288" width="230" height="112" rx="8"/>
+  <text class="boxTitle" x="322" y="316">4. 常量标记</text>
+  <text class="boxText" x="322" y="342">init_dict</text>
+  <text class="boxText" x="322" y="363">collect_kui_div</text>
+  <text class="boxText" x="322" y="384">initializer_inputs</text>
+
+  <rect class="box process" x="584" y="288" width="230" height="112" rx="8"/>
+  <text class="boxTitle" x="602" y="316">5. Shape 与融合</text>
+  <text class="boxText" x="602" y="342">extract_all_tensor_shapes</text>
+  <text class="boxText" x="602" y="363">apply_fusion_rules</text>
+  <text class="small" x="602" y="386">Gemm/Conv/MatMul</text>
+  <text class="small" x="602" y="401">quant chain 融合</text>
+
+  <rect class="box process" x="864" y="288" width="280" height="112" rx="8"/>
+  <text class="boxTitle" x="882" y="316">6. Concat 与图索引</text>
+  <text class="boxText" x="882" y="342">refactor_concat_to_pairwise</text>
+  <text class="boxText" x="882" y="363">build_input_to_nodes_map</text>
+  <text class="small" x="882" y="386">建立 input tensor</text>
+  <text class="small" x="882" y="401">-> consumer nodes</text>
+
+  <path class="arrow" d="M 1004 232 V 260 H 419 V 288"/>
+  <path class="arrow" d="M 534 344 H 584"/>
+  <path class="arrow" d="M 814 344 H 864"/>
+
+  <rect class="box process" x="304" y="456" width="230" height="108" rx="8"/>
+  <text class="boxTitle" x="322" y="484">7. 起点选择</text>
+  <text class="boxText" x="322" y="510">model.graph.input</text>
+  <text class="boxText" x="322" y="531">starting_nodes</text>
+  <text class="small" x="322" y="554">无起点时回退到第一个节点</text>
+
+  <rect class="box strategy" x="584" y="456" width="230" height="108" rx="8"/>
+  <text class="boxTitle" x="602" y="484">8. DFS 遍历</text>
+  <text class="boxText" x="602" y="510">traverse_with_dfs</text>
+  <text class="boxText" x="602" y="531">print_node_lists 策略</text>
+  <text class="small" x="602" y="554">生成常量 list，记录 node_outputs</text>
+
+  <rect class="box process" x="864" y="456" width="280" height="108" rx="8"/>
+  <text class="boxTitle" x="882" y="484">9. 拓扑修正</text>
+  <text class="boxText" x="882" y="510">refine_sort</text>
+  <text class="small" x="882" y="533">基于入度生成 rank_nodes</text>
+  <text class="small" x="882" y="554">为最终 DSL 调用顺序服务</text>
+
+  <path class="arrow" d="M 1004 400 V 428 H 419 V 456"/>
+  <path class="arrow" d="M 534 510 H 584"/>
+  <path class="arrow" d="M 814 510 H 864"/>
+
+  <rect class="box codegen" x="440" y="632" width="400" height="120" rx="8"/>
+  <text class="boxTitle" x="462" y="662">10. DSL 与 graph_io 生成</text>
+  <text class="boxText" x="462" y="690">generate_main_graph_function</text>
+  <text class="boxText" x="462" y="713">解析输入、补 ABI 参数</text>
+  <text class="boxText" x="462" y="734">选择 Kui_* wrapper</text>
+
+  <path class="arrow" d="M 1004 564 V 600 H 640 V 632"/>
+
+  <text class="section" x="910" y="640">产物</text>
+  <rect class="box output" x="900" y="656" width="270" height="96" rx="8"/>
+  <text class="boxTitle" x="918" y="684">sliceN.py</text>
+  <text class="boxText" x="918" y="710">常量 list + KuiLoong DSL</text>
+  <text class="path" x="918" y="733">output_path</text>
+
+  <rect class="box output" x="900" y="792" width="270" height="96" rx="8"/>
+  <text class="boxTitle" x="918" y="820">main_sliceN_graph_io.json</text>
+  <text class="boxText" x="918" y="846">function / inputs / outputs</text>
+  <text class="path" x="918" y="868">dirname(output_path)/</text>
+  <text class="path" x="918" y="884">func_name_graph_io.json</text>
+
+  <path class="arrow" d="M 840 692 H 900"/>
+  <path class="arrow" d="M 840 722 C 870 722 870 840 900 840"/>
+
+  <text class="section" x="54" y="476">关键中间状态</text>
+  <rect class="box note" x="48" y="492" width="210" height="214" rx="8"/>
+  <text class="boxTitle" x="66" y="520">traversal_ctx</text>
+  <text class="boxText" x="66" y="547">node_outputs</text>
+  <text class="boxText" x="66" y="570">all_constants</text>
+  <text class="boxText" x="66" y="593">node_to_counter</text>
+  <text class="boxText" x="66" y="616">shape</text>
+  <text class="boxText" x="66" y="639">traversed_nodes</text>
+  <text class="small" x="66" y="675">这些状态共同决定 codegen</text>
+  <text class="small" x="66" y="695">能否正确匹配权重和输出名</text>
+
+  <path class="dataArrow" d="M 332 400 V 430 H 232 V 492"/>
+  <text class="small" x="240" y="424">kui_div_inits</text>
+  <text class="small" x="240" y="446">影响常量导出</text>
+
+  <path class="thinArrow" d="M 584 546 C 420 612 320 610 258 600"/>
+  <path class="thinArrow" d="M 258 598 C 350 652 392 690 440 694"/>
+
+  <text class="section" x="54" y="772">模块溯源</text>
+  <rect class="box module" x="48" y="788" width="792" height="112" rx="8"/>
+  <text class="path" x="66" y="818">extra_re.py: dfs_traverse_onnx / print_node_lists</text>
+  <text class="path" x="66" y="842">onnx_loader.py: prefix_all_node_op_types / extract_all_tensor_shapes</text>
+  <text class="path" x="66" y="866">tensor_utils.py: collect_kui_div_initializer_inputs / flatten helpers</text>
+  <text class="path" x="66" y="890">fusion_engine.py, graph_builder.py, node_traverser.py, node_sorter.py, code_generator.py</text>
+
+  <rect class="box note" x="48" y="908" width="792" height="38" rx="8" opacity="0.96"/>
+  <text class="small" x="66" y="930">依赖路径：ONNX + fusion_config -> 中间图 -> DFS 常量/映射</text>
+  <text class="small" x="522" y="930">-> rank_nodes -> DSL + graph_io</text>
+</svg>

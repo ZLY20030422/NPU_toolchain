@@ -1,0 +1,637 @@
+================================================================================
+ELF符号综合分析报告 (带64KB READONLY限制检查)
+================================================================================
+
+📊 总体统计:
+   符号总数: 304
+   CODE段: 119个符号, 12774 bytes (12.5 KB)
+   DATA段: 11个符号, 536985880 bytes (524400.3 KB)
+   READONLY段: 145个符号, 537009840 bytes (524423.7 KB)
+   BSS段: 2个符号, 536836240 bytes (524254.1 KB)
+   OTHER段: 27个符号, 537001247 bytes (524415.3 KB)
+
+🔍 READONLY段 64KB 限制检查:
+================================================================================
+   段大小限制: 65536 bytes (64.0 KB)
+   当前总大小: 537009840 bytes (524423.7 KB)
+   ⚠️  状态: 超出限制!
+   超出大小: 536944304 bytes (524359.7 KB)
+
+❌ 需要移除/优化的符号 (共3个):
+--------------------------------------------------------------------------------
+地址           大小               符号名
+--------------------------------------------------------------------------------
+00021400     536800256 bytes (524219.0 KB) __rodata_b_lma_start__
+00005400     114688 bytes (112.0 KB) __rodata_a_lma_start__
+20013d40     54976 bytes (53.7 KB) KuiFC_dnn_Tensordot_MatMul1_const_fold_opt__407_qu
+
+💡 优化建议:
+--------------------------------------------------------------------------------
+   2. 常量数据占 54976 bytes (53.7 KB)
+      - 将大型常量表移至代码段生成
+      - 使用算法生成而非存储
+
+📂 CODE 段分析:
+============================================================
+   总符号数量: 119
+   可分析大小: 94
+   总段大小: 12774 bytes (12.5 KB)
+   平均符号大小: 135 bytes
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00001edc     1316 bytes (1.3 KB) Text (Local Code)    printf_related
+00002e40     934 bytes        Text (Global Code)   __udivdi3
+00000916     666 bytes        Text (Global Code)   _Z7Gemm_i8PaS_iiis
+00000eb2     614 bytes        Text (Global Code)   _Z6MatmulPaS_iiii
+000005a4     612 bytes        Text (Global Code)   _Z4GemmPaS_iiis
+0000257e     548 bytes        Text (Global Code)   main_slice2
+00001b88     470 bytes        Text (Local Code)    _ZL12_ntoa_formatPFvcPvjjEPcjjS2_jbjjjj
+00000ce8     458 bytes        Text (Global Code)   _Z5Fc_i8PaS_Psiiis
+00000bb0     312 bytes        Text (Global Code)   _Z2FcPaS_Psiiis
+000027a2     278 bytes        Text (Global Code)   main_slice3
+
+📂 DATA 段分析:
+============================================================
+   总符号数量: 11
+   可分析大小: 10
+   总段大小: 536985880 bytes (524400.3 KB)
+   平均符号大小: 53698588 bytes (52440.0 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00021000     536805376 bytes (524224.0 KB) Data (Global Initialized) __heap_vars_b_lma_start__
+00005000     114688 bytes (112.0 KB) Data (Global Initialized) __heap_vars_a_lma_start__
+20011114     65260 bytes (63.7 KB) Data (Local Initialized) _ZL7first_a
+20011000     256 bytes        Data (Local Initialized) _ZL22piecewise_exp_lut_32_a
+20021000     256 bytes        Data (Local Initialized) _ZL22piecewise_exp_lut_32_b
+20011104     16 bytes         Data (Local Initialized) _ZL6list_a
+20021104     16 bytes         Data (Local Initialized) _ZL6list_b
+20011100     4 bytes          Data (Local Initialized) _ZL18heap_initialized_a
+20021100     4 bytes          Data (Local Initialized) _ZL18heap_initialized_b
+20021114     4 bytes          Data (Local Initialized) _ZL7first_b
+
+🎯 DATA段模式分析:
+------------------------------------------------------------
+   数组/表: 2个, 32 bytes
+     • 20011104: 16 bytes - _ZL6list_a
+     • 20021104: 16 bytes - _ZL6list_b
+   全局变量: 6个, 65784 bytes (64.2 KB)
+     • 20011114: 65260 bytes (63.7 KB) - _ZL7first_a
+     • 20011000: 256 bytes - _ZL22piecewise_exp_lut_32_a
+     • 20021000: 256 bytes - _ZL22piecewise_exp_lut_32_b
+   其他: 2个, 536920064 bytes (524336.0 KB)
+     • 00021000: 536805376 bytes (524224.0 KB) - __heap_vars_b_lma_start__
+     • 00005000: 114688 bytes (112.0 KB) - __heap_vars_a_lma_start__
+
+📂 READONLY 段分析:
+============================================================
+   总符号数量: 145
+   可分析大小: 76
+   总段大小: 537009840 bytes (524423.7 KB)
+   平均符号大小: 7065918 bytes (6900.3 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00021400     536800256 bytes (524219.0 KB) Read-only Data (Global) __rodata_b_lma_start__
+00005400     114688 bytes (112.0 KB) Read-only Data (Global) __rodata_a_lma_start__
+20013d40     54976 bytes (53.7 KB) Read-only Data (Global) KuiFC_dnn_Tensordot_MatMul1_const_fold_o
+20011ca0     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_Tensordot_1_MatMul1_const_fold
+20021ca0     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_3_Tensordot_1_MatMul1_const_fo
+20023d40     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_3_Tensordot_MatMul1_const_fold
+00004000     5120 bytes (5.0 KB) Read-only Data (Global) __heap_blank_a_lma_start__
+20010000     5120 bytes (5.0 KB) Read-only Data (Local) _ZL24model_dense_MatMul_input
+200116e0     1376 bytes (1.3 KB) Read-only Data (Global) Sum_const_fold_opt__409_1
+200218c0     896 bytes        Read-only Data (Global) KuiFC_dnn_4_Tensordot_MatMul1_const_fold
+
+🎯 READONLY段模式分析:
+------------------------------------------------------------
+   常量: 18个, 83490 bytes (81.5 KB)
+     • 20013d40: 54976 bytes (53.7 KB) - KuiFC_dnn_Tensordot_MatMul1_const_fold_opt__407_qu
+     • 20011ca0: 8192 bytes (8.0 KB) - KuiFC_dnn_Tensordot_1_MatMul1_const_fold_opt__406_
+     • 20021ca0: 8192 bytes (8.0 KB) - KuiFC_dnn_3_Tensordot_1_MatMul1_const_fold_opt__37
+   其他: 58个, 536926350 bytes (524342.1 KB)
+     • 00021400: 536800256 bytes (524219.0 KB) - __rodata_b_lma_start__
+     • 00005400: 114688 bytes (112.0 KB) - __rodata_a_lma_start__
+     • 00004000: 5120 bytes (5.0 KB) - __heap_blank_a_lma_start__
+
+📂 BSS 段分析:
+============================================================
+   总符号数量: 2
+   可分析大小: 1
+   总段大小: 536836240 bytes (524254.1 KB)
+   平均符号大小: 536836240 bytes (524254.1 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00020000     536836240 bytes (524254.1 KB) BSS (Global Uninitialized) __heap_blank_b_lma_start__
+
+📂 OTHER 段分析:
+============================================================
+   总符号数量: 27
+   可分析大小: 20
+   总段大小: 537001247 bytes (524415.3 KB)
+   平均符号大小: 26850062 bytes (26220.8 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+0006ad40     536498880 bytes (523924.7 KB) Absolute Symbol      __slice8_lma_start
+00010000     196608 bytes (192.0 KB) Unknown (a)          STACK_EXTRA_OFFSET
+20010000     65532 bytes (64.0 KB) Absolute Symbol      __slice1_vma_start
+00054df1     45583 bytes (44.5 KB) Absolute Symbol      __slice9_lma_start
+00007890     34672 bytes (33.9 KB) Absolute Symbol      __slice1_size
+00044000     30864 bytes (30.1 KB) Absolute Symbol      __slice1_lma_start
+0004b890     18752 bytes (18.3 KB) Absolute Symbol      __slice3_lma_start
+000501d0     18752 bytes (18.3 KB) Absolute Symbol      __slice5_lma_start
+00061ac0     18752 bytes (18.3 KB) Absolute Symbol      __slice4_lma_start
+00066400     18752 bytes (18.3 KB) Absolute Symbol      __slice6_lma_start
+
+🔍 跨段分析:
+============================================================
+KuiLoong相关符号分布:
+   Text (Global Code): 9个, 90 bytes
+   Read-only Data (Global): 35个, 82072 bytes (80.1 KB)
+
+================================================================================
+CODE段详细符号列表
+================================================================================
+
+📂 CODE 段分析:
+============================================================
+   总符号数量: 119
+   可分析大小: 94
+   总段大小: 12774 bytes (12.5 KB)
+   平均符号大小: 135 bytes
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00001edc     1316 bytes (1.3 KB) Text (Local Code)    printf_related
+00002e40     934 bytes        Text (Global Code)   __udivdi3
+00000916     666 bytes        Text (Global Code)   _Z7Gemm_i8PaS_iiis
+00000eb2     614 bytes        Text (Global Code)   _Z6MatmulPaS_iiii
+000005a4     612 bytes        Text (Global Code)   _Z4GemmPaS_iiis
+0000257e     548 bytes        Text (Global Code)   main_slice2
+00001b88     470 bytes        Text (Local Code)    _ZL12_ntoa_formatPFvcPvjjEPcjjS2_jbjjjj
+00000ce8     458 bytes        Text (Global Code)   _Z5Fc_i8PaS_Psiiis
+00000bb0     312 bytes        Text (Global Code)   _Z2FcPaS_Psiiis
+000027a2     278 bytes        Text (Global Code)   main_slice3
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+00000000     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00000000     Unknown      Text (Global Code)   __text_start__
+00000000     6 bytes      Text (Global Code)   _resetslice
+00000006     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00000006     20 bytes     Text (Global Code)   _setup
+0000001a     8 bytes      Text (Local Code)    SET_SP_COND_setup
+00000022     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00000022     74 bytes     Text (Global Code)   setup
+0000006c     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+0000006c     20 bytes     Text (Global Code)   _start
+00000080     10 bytes     Text (Local Code)    SET_SP_COND_main
+0000008a     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+0000008a     108 bytes    Text (Local Code)    _Z18dma_transfer_start11DMA_ChannelPK10D
+000000f6     46 bytes     Text (Local Code)    _Z21sram_transfer_control10SRAM_Block17T
+00000124     52 bytes     Text (Global Code)   _Z9vector_mvPaS_i
+00000158     52 bytes     Text (Global Code)   _Z15vector_mv_cachejji
+0000018c     14 bytes     Text (Global Code)   _Z18dma_transfer_start11DMA_ChannelPK10D
+0000019a     52 bytes     Text (Global Code)   _Z21sram_transfer_control10SRAM_Block17T
+000001ce     24 bytes     Text (Global Code)   _Z15dma_is_finishedv
+000001e6     256 bytes    Text (Global Code)   _Z14setup_dma_nextP10DMA_Configi
+000002e6     106 bytes    Text (Global Code)   _Z14get_input_addri
+00000350     248 bytes    Text (Global Code)   _Z15model_inferencePai
+00000448     122 bytes    Text (Global Code)   _Z15get_output_addri
+000004c2     54 bytes     Text (Global Code)   _Z15get_output_lensi
+000004f8     14 bytes     Text (Global Code)   _Z17slice_output_movejji
+00000506     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00000506     158 bytes    Text (Global Code)   main
+000005a4     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+000005a4     612 bytes    Text (Global Code)   _Z4GemmPaS_iiis
+00000808     270 bytes    Text (Global Code)   _Z12Gemm_i8_tinyPaS_iiis
+00000916     666 bytes    Text (Global Code)   _Z7Gemm_i8PaS_iiis
+00000bb0     312 bytes    Text (Global Code)   _Z2FcPaS_Psiiis
+00000ce8     458 bytes    Text (Global Code)   _Z5Fc_i8PaS_Psiiis
+00000eb2     614 bytes    Text (Global Code)   _Z6MatmulPaS_iiii
+00001118     156 bytes    Text (Global Code)   _Z12concat3_mmoePaS_S_
+000011b4     96 bytes     Text (Global Code)   _Z4ReluPaii
+00001214     98 bytes     Text (Global Code)   _Z9VecAdd_1dPaS_i
+00001276     212 bytes    Text (Global Code)   _Z6VecAddPaS_ii
+0000134a     100 bytes    Text (Global Code)   _Z11VecAdd_maskPaS_i
+000013ae     86 bytes     Text (Global Code)   _Z9VecMul_1dPaS_i
+00001404     138 bytes    Text (Global Code)   _Z6VecMulPaS_iii
+0000148e     142 bytes    Text (Global Code)   _Z13VecReduceSumMPaiii
+0000151c     2 bytes      Text (Global Code)   _Z13VecReduceSumKPaiii
+0000151e     2 bytes      Text (Global Code)   _Z13VecReduceSumNPaiii
+00001520     140 bytes    Text (Global Code)   _Z14CpuReduceSum_MPaiii
+000015ac     142 bytes    Text (Global Code)   _Z14CpuReduceSum_KPaiii
+0000163a     144 bytes    Text (Global Code)   _Z14CpuReduceSum_NPaiii
+000016ca     200 bytes    Text (Global Code)   _Z8Softmax8Paii
+00001792     114 bytes    Text (Global Code)   _Z10VecClip_1dPaS_S_i
+00001804     16 bytes     Text (Global Code)   Kui_Gemm
+00001814     32 bytes     Text (Global Code)   Kui_FC
+00001834     12 bytes     Text (Global Code)   Kui_Mul
+00001840     2 bytes      Text (Global Code)   Kui_ReduceSum
+00001842     2 bytes      Text (Global Code)   Kui_Relu
+00001844     2 bytes      Text (Global Code)   Kui_Softmax
+00001846     2 bytes      Text (Global Code)   Kui_Concat
+00001848     4 bytes      Text (Global Code)   Concat3
+0000184c     10 bytes     Text (Global Code)   Kui_Add
+00001856     12 bytes     Text (Global Code)   Kui_Clip
+00001862     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00001862     8 bytes      Text (Global Code)   _Z14ctrl_reg_writei
+0000186a     8 bytes      Text (Global Code)   _Z13ctrl_reg_readv
+00001872     10 bytes     Text (Global Code)   _Z10npu_finishv
+0000187c     10 bytes     Text (Global Code)   _Z9npu_errorv
+00001886     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00001886     68 bytes     Text (Global Code)   _Z9init_heapv
+000018ca     162 bytes    Text (Global Code)   _Z7ff_freePv
+0000196c     136 bytes    Text (Global Code)   malloc_related
+000019f4     28 bytes     Text (Global Code)   _Z25set_zero_heap_initializedv
+00001a10     42 bytes     Text (Global Code)   _Z6callocjj
+00001a3a     154 bytes    Text (Global Code)   _Z7reallocPvj
+00001ad4     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00001ad4     14 bytes     Text (Global Code)   malloc_related
+00001ae2     2 bytes      Text (Global Code)   malloc_related
+00001ae4     2 bytes      Text (Global Code)   _Z4freePv
+00001ae6     2 bytes      Text (Global Code)   malloc_related
+00001ae8     146 bytes    Text (Global Code)   malloc_related
+00001b7a     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00001b7a     12 bytes     Text (Local Code)    _ZL11_out_buffercPvjj
+00001b86     2 bytes      Text (Local Code)    _ZL9_out_nullcPvjj
+00001b88     470 bytes    Text (Local Code)    _ZL12_ntoa_formatPFvcPvjjEPcjjS2_jbjjjj
+00001d5e     136 bytes    Text (Local Code)    _ZL10_ntoa_longPFvcPvjjEPcjjmbmjjj
+00001de6     230 bytes    Text (Local Code)    _ZL15_ntoa_long_longPFvcPvjjEPcjjybyjjj
+00001ecc     6 bytes      Text (Local Code)    _ZL9_out_charcPvjj
+00001ed2     10 bytes     Text (Local Code)    _ZL8_out_fctcPvjj
+00001edc     1316 bytes (1.3 KB) Text (Local Code)    printf_related
+00002400     2 bytes      Text (Global Code)   _Z8_putcharc
+00002402     42 bytes     Text (Global Code)   printf_related
+0000242c     40 bytes     Text (Global Code)   printf_related
+00002454     38 bytes     Text (Global Code)   printf_related
+0000247a     26 bytes     Text (Global Code)   printf_related
+00002494     16 bytes     Text (Global Code)   printf_related
+000024a4     42 bytes     Text (Global Code)   printf_related
+000024ce     86 bytes     Text (Global Code)   printf_related
+00002524     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_x
+00002524     8 bytes      Text (Global Code)   _Z9uart_putci
+0000252c     20 bytes     Text (Global Code)   _Z9uart_putsPc
+00002540     Unknown      Text (Local Code)    $x
+00002540     62 bytes     Text (Global Code)   main_slice1
+0000257e     Unknown      Text (Local Code)    $x
+0000257e     548 bytes    Text (Global Code)   main_slice2
+000027a2     Unknown      Text (Local Code)    $x
+000027a2     278 bytes    Text (Global Code)   main_slice3
+000028b8     Unknown      Text (Local Code)    $x
+000028b8     278 bytes    Text (Global Code)   main_slice4
+000029ce     Unknown      Text (Local Code)    $x
+000029ce     278 bytes    Text (Global Code)   main_slice5
+00002ae4     Unknown      Text (Local Code)    $x
+00002ae4     278 bytes    Text (Global Code)   main_slice6
+00002bfa     Unknown      Text (Local Code)    $x
+00002bfa     194 bytes    Text (Global Code)   main_slice7
+00002cbc     Unknown      Text (Local Code)    $x
+00002cbc     194 bytes    Text (Global Code)   main_slice8
+00002d7e     Unknown      Text (Local Code)    $x
+00002d7e     194 bytes    Text (Global Code)   main_slice9
+00002e40     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_xcvnn
+00002e40     934 bytes    Text (Global Code)   __udivdi3
+000031e6     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_xcvnn
+000031e6     Unknown      Text (Global Code)   __umoddi3
+
+================================================================================
+DATA段详细符号列表
+================================================================================
+
+📂 DATA 段分析:
+============================================================
+   总符号数量: 11
+   可分析大小: 10
+   总段大小: 536985880 bytes (524400.3 KB)
+   平均符号大小: 53698588 bytes (52440.0 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00021000     536805376 bytes (524224.0 KB) Data (Global Initialized) __heap_vars_b_lma_start__
+00005000     114688 bytes (112.0 KB) Data (Global Initialized) __heap_vars_a_lma_start__
+20011114     65260 bytes (63.7 KB) Data (Local Initialized) _ZL7first_a
+20011000     256 bytes        Data (Local Initialized) _ZL22piecewise_exp_lut_32_a
+20021000     256 bytes        Data (Local Initialized) _ZL22piecewise_exp_lut_32_b
+20011104     16 bytes         Data (Local Initialized) _ZL6list_a
+20021104     16 bytes         Data (Local Initialized) _ZL6list_b
+20011100     4 bytes          Data (Local Initialized) _ZL18heap_initialized_a
+20021100     4 bytes          Data (Local Initialized) _ZL18heap_initialized_b
+20021114     4 bytes          Data (Local Initialized) _ZL7first_b
+
+🎯 DATA段模式分析:
+------------------------------------------------------------
+   数组/表: 2个, 32 bytes
+     • 20011104: 16 bytes - _ZL6list_a
+     • 20021104: 16 bytes - _ZL6list_b
+   全局变量: 6个, 65784 bytes (64.2 KB)
+     • 20011114: 65260 bytes (63.7 KB) - _ZL7first_a
+     • 20011000: 256 bytes - _ZL22piecewise_exp_lut_32_a
+     • 20021000: 256 bytes - _ZL22piecewise_exp_lut_32_b
+   其他: 2个, 536920064 bytes (524336.0 KB)
+     • 00021000: 536805376 bytes (524224.0 KB) - __heap_vars_b_lma_start__
+     • 00005000: 114688 bytes (112.0 KB) - __heap_vars_a_lma_start__
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+00005000     114688 bytes (112.0 KB) Data (Global Initialized) __heap_vars_a_lma_start__
+00021000     536805376 bytes (524224.0 KB) Data (Global Initialized) __heap_vars_b_lma_start__
+20011000     256 bytes    Data (Local Initialized) _ZL22piecewise_exp_lut_32_a
+20011100     4 bytes      Data (Local Initialized) _ZL18heap_initialized_a
+20011104     16 bytes     Data (Local Initialized) _ZL6list_a
+20011114     65260 bytes (63.7 KB) Data (Local Initialized) _ZL7first_a
+20021000     256 bytes    Data (Local Initialized) _ZL22piecewise_exp_lut_32_b
+20021100     4 bytes      Data (Local Initialized) _ZL18heap_initialized_b
+20021104     16 bytes     Data (Local Initialized) _ZL6list_b
+20021114     4 bytes      Data (Local Initialized) _ZL7first_b
+20021118     Unknown      Data (Local Initialized) _GLOBAL_OFFSET_TABLE_
+
+================================================================================
+READONLY段详细符号列表
+================================================================================
+
+📂 READONLY 段分析:
+============================================================
+   总符号数量: 145
+   可分析大小: 76
+   总段大小: 537009840 bytes (524423.7 KB)
+   平均符号大小: 7065918 bytes (6900.3 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00021400     536800256 bytes (524219.0 KB) Read-only Data (Global) __rodata_b_lma_start__
+00005400     114688 bytes (112.0 KB) Read-only Data (Global) __rodata_a_lma_start__
+20013d40     54976 bytes (53.7 KB) Read-only Data (Global) KuiFC_dnn_Tensordot_MatMul1_const_fold_o
+20011ca0     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_Tensordot_1_MatMul1_const_fold
+20021ca0     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_3_Tensordot_1_MatMul1_const_fo
+20023d40     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_3_Tensordot_MatMul1_const_fold
+00004000     5120 bytes (5.0 KB) Read-only Data (Global) __heap_blank_a_lma_start__
+20010000     5120 bytes (5.0 KB) Read-only Data (Local) _ZL24model_dense_MatMul_input
+200116e0     1376 bytes (1.3 KB) Read-only Data (Global) Sum_const_fold_opt__409_1
+200218c0     896 bytes        Read-only Data (Global) KuiFC_dnn_4_Tensordot_MatMul1_const_fold
+
+🎯 READONLY段模式分析:
+------------------------------------------------------------
+   常量: 18个, 83490 bytes (81.5 KB)
+     • 20013d40: 54976 bytes (53.7 KB) - KuiFC_dnn_Tensordot_MatMul1_const_fold_opt__407_qu
+     • 20011ca0: 8192 bytes (8.0 KB) - KuiFC_dnn_Tensordot_1_MatMul1_const_fold_opt__406_
+     • 20021ca0: 8192 bytes (8.0 KB) - KuiFC_dnn_3_Tensordot_1_MatMul1_const_fold_opt__37
+   其他: 58个, 536926350 bytes (524342.1 KB)
+     • 00021400: 536800256 bytes (524219.0 KB) - __rodata_b_lma_start__
+     • 00005400: 114688 bytes (112.0 KB) - __rodata_a_lma_start__
+     • 00004000: 5120 bytes (5.0 KB) - __heap_blank_a_lma_start__
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+00004000     5120 bytes (5.0 KB) Read-only Data (Global) __heap_blank_a_lma_start__
+00005400     114688 bytes (112.0 KB) Read-only Data (Global) __rodata_a_lma_start__
+00021400     536800256 bytes (524219.0 KB) Read-only Data (Global) __rodata_b_lma_start__
+20010000     5120 bytes (5.0 KB) Read-only Data (Local) _ZL24model_dense_MatMul_input
+20011400     Unknown      Read-only Data (Local) $d
+20011400     Unknown      Read-only Data (Local) $d
+20011400     Unknown      Read-only Data (Local) $d
+20011400     Unknown      Read-only Data (Local) $d
+20011400     Unknown      Read-only Data (Local) $d
+20011400     Unknown      Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+20011400     Unknown      Read-only Data (Global) KuiGemm_model_horizontal_MatMul_model_ho
+20011400     Unknown      Read-only Data (Global) KuiGemm_model_soft_wind_MatMul_model_sof
+20011400     Unknown      Read-only Data (Global) __slice3_vma_start
+20011400     Unknown      Read-only Data (Global) __slice5_vma_start
+20011400     Unknown      Read-only Data (Global) __slice7_vma_start
+20011400     Unknown      Read-only Data (Global) __slice9_vma_start
+20011400     Unknown      Read-only Data (Global) dnn_2_activation_8_Relu_dnn_2_BiasAdd_2_
+20011400     1 bytes      Read-only Data (Global) dnn_activation_2_Relu_dnn_BiasAdd_2_clip
+20011401     Unknown      Read-only Data (Global) dnn_2_activation_8_Relu_dnn_2_BiasAdd_2_
+20011401     1 bytes      Read-only Data (Global) dnn_activation_2_Relu_dnn_BiasAdd_2_clip
+20011402     Unknown      Read-only Data (Global) KuiGemm_model_horizontal_MatMul_model_ho
+20011402     4 bytes      Read-only Data (Global) KuiGemm_model_soft_wind_MatMul_model_sof
+20011406     Unknown      Read-only Data (Global) KuiGemm_model_horizontal_MatMul_model_ho
+20011406     10 bytes     Read-only Data (Global) KuiGemm_model_soft_wind_MatMul_model_sof
+20011410     Unknown      Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+20011410     Unknown      Read-only Data (Global) dnn_2_activation_8_Relu_dnn_2_BiasAdd_2_
+20011410     6 bytes      Read-only Data (Global) dnn_activation_2_Relu_dnn_BiasAdd_2_dnn_
+20011416     Unknown      Read-only Data (Global) KuiGemm_model_dense_2_MatMul_model_dense
+20011416     2 bytes      Read-only Data (Global) KuiGemm_model_dense_6_MatMul_model_dense
+20011418     Unknown      Read-only Data (Global) KuiGemm_model_dense_2_MatMul_model_dense
+20011418     24 bytes     Read-only Data (Global) KuiGemm_model_dense_6_MatMul_model_dense
+20011430     Unknown      Read-only Data (Global) KuiFC_dnn_2_Tensordot_2_MatMul1_dnn_2_Te
+20011430     Unknown      Read-only Data (Global) KuiFC_dnn_Tensordot_2_MatMul1_dnn_Tensor
+20011430     Unknown      Read-only Data (Global) KuiGemm_model_dense_2_MatMul_model_dense
+20011430     16 bytes     Read-only Data (Global) KuiGemm_model_dense_6_MatMul_model_dense
+20011440     Unknown      Read-only Data (Global) KuiFC_dnn_2_Tensordot_2_MatMul1_const_fo
+20011440     80 bytes     Read-only Data (Global) KuiFC_dnn_Tensordot_2_MatMul1_const_fold
+20011490     32 bytes     Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+200114b0     Unknown      Read-only Data (Global) KuiGemm_model_dense_1_MatMul_model_dense
+200114b0     16 bytes     Read-only Data (Global) KuiGemm_model_dense_5_MatMul_model_dense
+200114c0     Unknown      Read-only Data (Global) KuiGemm_model_dense_1_MatMul_model_dense
+200114c0     32 bytes     Read-only Data (Global) KuiGemm_model_dense_5_MatMul_model_dense
+200114e0     Unknown      Read-only Data (Global) KuiGemm_model_dense_1_MatMul_model_dense
+200114e0     512 bytes    Read-only Data (Global) KuiGemm_model_dense_5_MatMul_model_dense
+200116e0     Unknown      Read-only Data (Global) Sum_2_const_fold_opt__409_1
+200116e0     1376 bytes (1.3 KB) Read-only Data (Global) Sum_const_fold_opt__409_1
+20011c40     Unknown      Read-only Data (Global) dnn_2_activation_7_Relu_dnn_2_BiasAdd_1_
+20011c40     1 bytes      Read-only Data (Global) dnn_activation_1_Relu_dnn_BiasAdd_1_clip
+20011c41     Unknown      Read-only Data (Global) dnn_2_activation_7_Relu_dnn_2_BiasAdd_1_
+20011c41     15 bytes     Read-only Data (Global) dnn_activation_1_Relu_dnn_BiasAdd_1_clip
+20011c50     Unknown      Read-only Data (Global) dnn_2_activation_7_Relu_dnn_2_BiasAdd_1_
+20011c50     64 bytes     Read-only Data (Global) dnn_activation_1_Relu_dnn_BiasAdd_1_dnn_
+20011c90     Unknown      Read-only Data (Global) KuiFC_dnn_2_Tensordot_1_MatMul1_dnn_2_Te
+20011c90     16 bytes     Read-only Data (Global) KuiFC_dnn_Tensordot_1_MatMul1_dnn_Tensor
+20011ca0     Unknown      Read-only Data (Global) KuiFC_dnn_2_Tensordot_1_MatMul1_const_fo
+20011ca0     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_Tensordot_1_MatMul1_const_fold
+20013ca0     Unknown      Read-only Data (Global) dnn_2_activation_6_Relu_dnn_2_BiasAdd_cl
+20013ca0     1 bytes      Read-only Data (Global) dnn_activation_Relu_dnn_BiasAdd_clip_cli
+20013ca1     Unknown      Read-only Data (Global) dnn_2_activation_6_Relu_dnn_2_BiasAdd_cl
+20013ca1     15 bytes     Read-only Data (Global) dnn_activation_Relu_dnn_BiasAdd_clip_cli
+20013cb0     Unknown      Read-only Data (Global) dnn_2_activation_6_Relu_dnn_2_BiasAdd_dn
+20013cb0     128 bytes    Read-only Data (Global) dnn_activation_Relu_dnn_BiasAdd_dnn_Bias
+20013d30     Unknown      Read-only Data (Global) KuiFC_dnn_2_Tensordot_MatMul1_dnn_2_Tens
+20013d30     16 bytes     Read-only Data (Global) KuiFC_dnn_Tensordot_MatMul1_dnn_Tensordo
+20013d40     Unknown      Read-only Data (Global) KuiFC_dnn_2_Tensordot_MatMul1_const_fold
+20013d40     54976 bytes (53.7 KB) Read-only Data (Global) KuiFC_dnn_Tensordot_MatMul1_const_fold_o
+20021400     Unknown      Read-only Data (Local) $d
+20021400     Unknown      Read-only Data (Local) $d
+20021400     Unknown      Read-only Data (Local) $d
+20021400     Unknown      Read-only Data (Local) $d
+20021400     Unknown      Read-only Data (Global) KuiGemm_model_asvertical_MatMul_model_as
+20021400     Unknown      Read-only Data (Global) __slice4_vma_start
+20021400     Unknown      Read-only Data (Global) __slice6_vma_start
+20021400     Unknown      Read-only Data (Global) __slice8_vma_start
+20021400     Unknown      Read-only Data (Global) dnn_1_activation_5_Relu_dnn_1_BiasAdd_2_
+20021400     Unknown      Read-only Data (Global) dnn_3_activation_11_Relu_dnn_3_BiasAdd_2
+20021400     1 bytes      Read-only Data (Global) dnn_6_BiasAdd_1_clip_clip_max_6
+20021401     Unknown      Read-only Data (Global) dnn_1_activation_5_Relu_dnn_1_BiasAdd_2_
+20021401     Unknown      Read-only Data (Global) dnn_3_activation_11_Relu_dnn_3_BiasAdd_2
+20021401     1 bytes      Read-only Data (Global) dnn_6_BiasAdd_1_clip_clip_min_6
+20021402     4 bytes      Read-only Data (Global) dnn_6_BiasAdd_1_dnn_6_BiasAdd_1_ReadVari
+20021406     10 bytes     Read-only Data (Global) KuiFC_dnn_6_Tensordot_1_MatMul1_dnn_6_Te
+20021410     Unknown      Read-only Data (Global) KuiFC_dnn_6_Tensordot_1_MatMul1_const_fo
+20021410     Unknown      Read-only Data (Global) KuiGemm_model_asvertical_MatMul_model_as
+20021410     Unknown      Read-only Data (Global) dnn_1_activation_5_Relu_dnn_1_BiasAdd_2_
+20021410     32 bytes     Read-only Data (Global) dnn_3_activation_11_Relu_dnn_3_BiasAdd_2
+20021430     Unknown      Read-only Data (Global) KuiFC_dnn_1_Tensordot_2_MatMul1_dnn_1_Te
+20021430     Unknown      Read-only Data (Global) KuiFC_dnn_3_Tensordot_2_MatMul1_dnn_3_Te
+20021430     Unknown      Read-only Data (Global) KuiGemm_model_asvertical_MatMul_model_as
+20021430     1 bytes      Read-only Data (Global) dnn_6_activation_16_Relu_dnn_6_BiasAdd_c
+20021431     1 bytes      Read-only Data (Global) dnn_6_activation_16_Relu_dnn_6_BiasAdd_c
+20021432     8 bytes      Read-only Data (Global) dnn_6_activation_16_Relu_dnn_6_BiasAdd_d
+2002143a     6 bytes      Read-only Data (Global) KuiFC_dnn_6_Tensordot_MatMul1_dnn_6_Tens
+20021440     Unknown      Read-only Data (Global) KuiFC_dnn_1_Tensordot_2_MatMul1_const_fo
+20021440     Unknown      Read-only Data (Global) KuiFC_dnn_3_Tensordot_2_MatMul1_const_fo
+20021440     72 bytes     Read-only Data (Global) KuiFC_dnn_6_Tensordot_MatMul1_const_fold
+20021488     2 bytes      Read-only Data (Global) KuiGemm_model_dense_4_MatMul_model_dense
+2002148a     22 bytes     Read-only Data (Global) KuiGemm_model_dense_4_MatMul_model_dense
+200214a0     128 bytes    Read-only Data (Global) KuiGemm_model_dense_4_MatMul_model_dense
+20021520     16 bytes     Read-only Data (Global) KuiGemm_model_dense_3_MatMul_model_dense
+20021530     32 bytes     Read-only Data (Global) KuiGemm_model_dense_3_MatMul_model_dense
+20021550     240 bytes    Read-only Data (Global) KuiGemm_model_dense_3_MatMul_model_dense
+20021640     1 bytes      Read-only Data (Global) dnn_5_BiasAdd_1_clip_clip_max_4
+20021641     1 bytes      Read-only Data (Global) dnn_5_BiasAdd_1_clip_clip_min_4
+20021642     4 bytes      Read-only Data (Global) dnn_5_BiasAdd_1_dnn_5_BiasAdd_1_ReadVari
+20021646     10 bytes     Read-only Data (Global) KuiFC_dnn_5_Tensordot_1_MatMul1_dnn_5_Te
+20021650     32 bytes     Read-only Data (Global) KuiFC_dnn_5_Tensordot_1_MatMul1_const_fo
+20021670     1 bytes      Read-only Data (Global) dnn_5_activation_14_Relu_dnn_5_BiasAdd_c
+20021671     1 bytes      Read-only Data (Global) dnn_5_activation_14_Relu_dnn_5_BiasAdd_c
+20021672     8 bytes      Read-only Data (Global) dnn_5_activation_14_Relu_dnn_5_BiasAdd_d
+2002167a     6 bytes      Read-only Data (Global) KuiFC_dnn_5_Tensordot_MatMul1_dnn_5_Tens
+20021680     208 bytes    Read-only Data (Global) KuiFC_dnn_5_Tensordot_MatMul1_const_fold
+20021750     304 bytes    Read-only Data (Global) Sum_1_const_fold_opt__409_1
+20021880     1 bytes      Read-only Data (Global) dnn_4_BiasAdd_1_clip_clip_max_2
+20021881     1 bytes      Read-only Data (Global) dnn_4_BiasAdd_1_clip_clip_min_2
+20021882     4 bytes      Read-only Data (Global) dnn_4_BiasAdd_1_dnn_4_BiasAdd_1_ReadVari
+20021886     10 bytes     Read-only Data (Global) KuiFC_dnn_4_Tensordot_1_MatMul1_dnn_4_Te
+20021890     32 bytes     Read-only Data (Global) KuiFC_dnn_4_Tensordot_1_MatMul1_const_fo
+200218b0     1 bytes      Read-only Data (Global) dnn_4_activation_12_Relu_dnn_4_BiasAdd_c
+200218b1     1 bytes      Read-only Data (Global) dnn_4_activation_12_Relu_dnn_4_BiasAdd_c
+200218b2     8 bytes      Read-only Data (Global) dnn_4_activation_12_Relu_dnn_4_BiasAdd_d
+200218ba     6 bytes      Read-only Data (Global) KuiFC_dnn_4_Tensordot_MatMul1_dnn_4_Tens
+200218c0     896 bytes    Read-only Data (Global) KuiFC_dnn_4_Tensordot_MatMul1_const_fold
+20021c40     Unknown      Read-only Data (Global) dnn_1_activation_4_Relu_dnn_1_BiasAdd_1_
+20021c40     1 bytes      Read-only Data (Global) dnn_3_activation_10_Relu_dnn_3_BiasAdd_1
+20021c41     Unknown      Read-only Data (Global) dnn_1_activation_4_Relu_dnn_1_BiasAdd_1_
+20021c41     15 bytes     Read-only Data (Global) dnn_3_activation_10_Relu_dnn_3_BiasAdd_1
+20021c50     Unknown      Read-only Data (Global) dnn_1_activation_4_Relu_dnn_1_BiasAdd_1_
+20021c50     64 bytes     Read-only Data (Global) dnn_3_activation_10_Relu_dnn_3_BiasAdd_1
+20021c90     Unknown      Read-only Data (Global) KuiFC_dnn_1_Tensordot_1_MatMul1_dnn_1_Te
+20021c90     16 bytes     Read-only Data (Global) KuiFC_dnn_3_Tensordot_1_MatMul1_dnn_3_Te
+20021ca0     Unknown      Read-only Data (Global) KuiFC_dnn_1_Tensordot_1_MatMul1_const_fo
+20021ca0     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_3_Tensordot_1_MatMul1_const_fo
+20023ca0     Unknown      Read-only Data (Global) dnn_1_activation_3_Relu_dnn_1_BiasAdd_cl
+20023ca0     1 bytes      Read-only Data (Global) dnn_3_activation_9_Relu_dnn_3_BiasAdd_cl
+20023ca1     Unknown      Read-only Data (Global) dnn_1_activation_3_Relu_dnn_1_BiasAdd_cl
+20023ca1     15 bytes     Read-only Data (Global) dnn_3_activation_9_Relu_dnn_3_BiasAdd_cl
+20023cb0     Unknown      Read-only Data (Global) dnn_1_activation_3_Relu_dnn_1_BiasAdd_dn
+20023cb0     128 bytes    Read-only Data (Global) dnn_3_activation_9_Relu_dnn_3_BiasAdd_dn
+20023d30     Unknown      Read-only Data (Global) KuiFC_dnn_1_Tensordot_MatMul1_dnn_1_Tens
+20023d30     16 bytes     Read-only Data (Global) KuiFC_dnn_3_Tensordot_MatMul1_dnn_3_Tens
+20023d40     Unknown      Read-only Data (Global) KuiFC_dnn_1_Tensordot_MatMul1_const_fold
+20023d40     8192 bytes (8.0 KB) Read-only Data (Global) KuiFC_dnn_3_Tensordot_MatMul1_const_fold
+20025d40     368 bytes    Read-only Data (Global) __rodata_b_lma_end__
+20025eb0     Unknown      Read-only Data (Local) __clz_tab
+
+================================================================================
+BSS段详细符号列表
+================================================================================
+
+📂 BSS 段分析:
+============================================================
+   总符号数量: 2
+   可分析大小: 1
+   总段大小: 536836240 bytes (524254.1 KB)
+   平均符号大小: 536836240 bytes (524254.1 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+00020000     536836240 bytes (524254.1 KB) BSS (Global Uninitialized) __heap_blank_b_lma_start__
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+00020000     536836240 bytes (524254.1 KB) BSS (Global Uninitialized) __heap_blank_b_lma_start__
+20017890     Unknown      BSS (Global Uninitialized) __rodata_a_lma_end__
+
+================================================================================
+OTHER段详细符号列表
+================================================================================
+
+📂 OTHER 段分析:
+============================================================
+   总符号数量: 27
+   可分析大小: 20
+   总段大小: 537001247 bytes (524415.3 KB)
+   平均符号大小: 26850062 bytes (26220.8 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+0006ad40     536498880 bytes (523924.7 KB) Absolute Symbol      __slice8_lma_start
+00010000     196608 bytes (192.0 KB) Unknown (a)          STACK_EXTRA_OFFSET
+20010000     65532 bytes (64.0 KB) Absolute Symbol      __slice1_vma_start
+00054df1     45583 bytes (44.5 KB) Absolute Symbol      __slice9_lma_start
+00007890     34672 bytes (33.9 KB) Absolute Symbol      __slice1_size
+00044000     30864 bytes (30.1 KB) Absolute Symbol      __slice1_lma_start
+0004b890     18752 bytes (18.3 KB) Absolute Symbol      __slice3_lma_start
+000501d0     18752 bytes (18.3 KB) Absolute Symbol      __slice5_lma_start
+00061ac0     18752 bytes (18.3 KB) Absolute Symbol      __slice4_lma_start
+00066400     18752 bytes (18.3 KB) Absolute Symbol      __slice6_lma_start
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+000002e1     Unknown      Absolute Symbol      __slice7_size
+000002e1     112 bytes    Absolute Symbol      __slice9_size
+00000351     175 bytes    Absolute Symbol      __slice8_size
+00000400     Unknown      Absolute Symbol      __HEAP_VARS_A_SIZE__
+00000400     3072 bytes (3.0 KB) Absolute Symbol      __HEAP_VARS_B_SIZE__
+00001000     Unknown      Absolute Symbol      __BLANK_A_SIZE__
+00001000     2752 bytes (2.7 KB) Absolute Symbol      __BLANK_B_SIZE__
+00001ac0     11904 bytes (11.6 KB) Absolute Symbol      __slice2_size
+00004940     Unknown      Absolute Symbol      __slice3_size
+00004940     Unknown      Absolute Symbol      __slice4_size
+00004940     Unknown      Absolute Symbol      __slice5_size
+00004940     12112 bytes (11.8 KB) Absolute Symbol      __slice6_size
+00007890     34672 bytes (33.9 KB) Absolute Symbol      __slice1_size
+00010000     196608 bytes (192.0 KB) Unknown (a)          STACK_EXTRA_OFFSET
+00040000     16384 bytes (16.0 KB) Absolute Symbol      NPU_FLASH_BASE
+00044000     30864 bytes (30.1 KB) Absolute Symbol      __slice1_lma_start
+0004b890     18752 bytes (18.3 KB) Absolute Symbol      __slice3_lma_start
+000501d0     18752 bytes (18.3 KB) Absolute Symbol      __slice5_lma_start
+00054b10     737 bytes    Absolute Symbol      __slice7_lma_start
+00054df1     45583 bytes (44.5 KB) Absolute Symbol      __slice9_lma_start
+00060000     6848 bytes (6.7 KB) Absolute Symbol      __slice2_lma_start
+00061ac0     18752 bytes (18.3 KB) Absolute Symbol      __slice4_lma_start
+00066400     18752 bytes (18.3 KB) Absolute Symbol      __slice6_lma_start
+0006ad40     536498880 bytes (523924.7 KB) Absolute Symbol      __slice8_lma_start
+20010000     65532 bytes (64.0 KB) Absolute Symbol      __slice1_vma_start
+2001fffc     4 bytes      Absolute Symbol      linker_stack_start
+20020000     Unknown      Absolute Symbol      __slice2_vma_start

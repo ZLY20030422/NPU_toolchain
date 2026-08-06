@@ -1,0 +1,50 @@
+// main_graph.cpp - DAG批处理版本（支持分支结构）
+// 自动生成 - 由 generate_batch.py 生成
+// DAG节点数: 2
+
+#include "kuiloong.hpp"
+
+// ----- component
+#include "stdint.h"
+#include "string.h"
+#include "stdlib/printf.hpp"
+#include "stdlib/malloc.hpp"
+#include "common/csr.hpp"
+#include "dma/dma.hpp"
+
+int8_t* main_graph(int8_t* input_0)
+{
+	ACENN_DEBUG("main_graph() started - DAG execution with 2 nodes");
+	
+	// 乒乓缓冲区定义（用于全局区数据加载）
+	int8_t *ping_buffer = nullptr;
+	int8_t *pong_buffer = nullptr;
+	int current_buffer = 0; // 0=ping, 1=pong
+	
+	// ===== 中间结果缓冲区 =====
+	int8_t* slice1_output = nullptr;
+	int8_t* slice2_output = nullptr;
+
+	// ===== DAG执行 =====
+	
+	// ----- slice1 ----- [ENTRY]
+	ACENN_DEBUG("Executing slice1...");
+	
+	// 入口节点：使用原始输入
+	slice1_output = main_slice1(input_0);
+	
+	// 预加载下一个节点的全局区到 ping 缓冲区
+	// TODO: 使用DMA异步加载下一个slice的全局数据
+	// dma_load_global_data(ping_buffer, next_global_addr, GLOBAL_SIZE);
+	
+	// ----- slice2 ----- [EXIT]
+	ACENN_DEBUG("Executing slice2...");
+	
+	// 普通节点：单输入
+	slice2_output = main_slice2(slice1_output);
+
+	// ===== 返回最终结果 =====
+	ACENN_DEBUG("main_graph() completed!");
+	
+	return slice2_output;
+}

@@ -1,0 +1,15 @@
+/.idea
+/.vscode
+
+__pycache__/
+
+*.so
+*.o
+*.cxx
+*.log
+*_Emulator.py
+
+firmware/gcc_backend/
+firmware/
+tmp/
+log/

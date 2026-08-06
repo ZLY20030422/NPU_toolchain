@@ -1,0 +1,6 @@
+# timm models_list.txt
+# models in this list must be found in https://huggingface.co/docs/timm/models
+resnet18
+resnet50
+mobilenetv3_small_100
+efficientnet_b0

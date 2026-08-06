@@ -1,0 +1,33 @@
+# RV32 批量编译用例列表
+# 格式: <case_name> [MACRO1] [MACRO2]
+# 用法: bash my_testcase.sh <硬件名称> testcases.txt
+# 说明: 以当前 RVtest 目录结构为准，逐项执行 make all -B SRC_DIR=tests/<case_name>
+
+# 基础功能与运行环境
+0_main
+1_norun
+2_error
+3_malloc
+4_printf
+5_builtin
+
+# 算法基础
+7_median
+8_memcpy
+9_multiply
+10_qsort
+11_rsort
+14_spmv
+15_towers
+
+# 中断与覆盖补充
+12_rv32imc_irq
+12_rv32imc_irq1
+12_rv32imc_irq1_dma
+12_rv32imc_irq2
+13_spirit_coverage_supplement
+16_veu_coverage_supplement
+
+# 性能与指令集补充
+18_drystone
+19_insbank

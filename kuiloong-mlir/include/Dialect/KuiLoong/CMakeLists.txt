@@ -1,0 +1,6 @@
+set(LLVM_TARGET_DEFINITIONS KuiLoongOps.td)
+mlir_tablegen(KuiLoongOps.h.inc -gen-op-decls)
+mlir_tablegen(KuiLoongOps.cpp.inc -gen-op-defs)
+mlir_tablegen(KuiLoongDialect.h.inc -gen-dialect-decls)
+mlir_tablegen(KuiLoongDialect.cpp.inc -gen-dialect-defs)
+add_public_tablegen_target(KuiLoongOpsIncGen)

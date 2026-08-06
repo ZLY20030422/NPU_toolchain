@@ -1,0 +1,12 @@
+{
+    "rom": {
+        "origin": "0x00000000",
+        "length": "16k"
+    },
+    "ram": {
+        "origin": "0x20010000",
+        "length": "64k"
+    },
+    "base_address": "0x00000000",
+    "stack_address": "0x2001FFFF"
+}

@@ -1,0 +1,45 @@
+# tools config
+/.idea
+/.vscode
+
+# python include cache
+__pycache__/
+command.md
+
+# post build files
+*.o
+*_Emulator.py
+
+# run log files
+*.log
+
+nn2/
+
+# build rep software/project
+test/sim/simulator/firmware/gcc_backend
+
+test/software/app/build
+test/software/app/tmp
+test/software/app2/build
+test/software/app2/tmp
+
+test/software/runtime/build
+test/software/runtime/nn
+
+test/software/lkss/build
+test/software/lkss/hex
+test/software/lkss/input_hex
+test/software/lkss/nn
+test/software/lkss/nn2
+
+test/software/lkssfull/build
+test/software/lkssfull/tmp
+test/software/lkssfull/nn
+
+test/software/RVtest/build
+test/software/RVtest/tmp
+test/software/RVtest/nn
+
+# testcase files
+test/testcase/*
+!test/testcase/*.sh

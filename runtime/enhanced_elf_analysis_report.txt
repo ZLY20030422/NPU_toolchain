@@ -1,0 +1,340 @@
+================================================================================
+ELF符号综合分析报告
+================================================================================
+
+📊 总体统计:
+   符号总数: 104
+   CODE段: 81个符号, 9824 bytes (9.6 KB)
+   DATA段: 1个符号, Unknown
+   READONLY段: 12个符号, 29256 bytes (28.6 KB)
+   BSS段: 8个符号, 1704 bytes (1.7 KB)
+   OTHER段: 2个符号, 196592 bytes (192.0 KB)
+
+📂 CODE 段分析:
+============================================================
+   总符号数量: 81
+   可分析大小: 69
+   总段大小: 9824 bytes (9.6 KB)
+   平均符号大小: 142 bytes
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+0000191a     1316 bytes (1.3 KB) Text (Local Code)    printf_related
+000022ba     934 bytes        Text (Global Code)   __udivdi3
+0000043a     656 bytes        Text (Global Code)   _Z6MatmulPaS_iiii
+00000106     550 bytes        Text (Global Code)   _Z4GemmPaS_iiii
+000015c4     470 bytes        Text (Local Code)    _ZL12_ntoa_formatPFvcPvjjEPcjjS2_jbjjjj
+000011c2     364 bytes        Text (Local Code)    malloc_related
+00000ada     300 bytes        Text (Global Code)   _Z8Softmax8Paii
+000014a4     274 bytes        Text (Global Code)   malloc_related
+0000032c     270 bytes        Text (Global Code)   _Z2FcPaS_S_iiij
+0000000e     248 bytes        Text (Global Code)   main
+
+📂 DATA 段分析:
+============================================================
+   总符号数量: 1
+   可分析大小: 0
+
+📂 READONLY 段分析:
+============================================================
+   总符号数量: 12
+   可分析大小: 9
+   总段大小: 29256 bytes (28.6 KB)
+   平均符号大小: 3250 bytes (3.2 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+10000880     25344 bytes (24.8 KB) Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10006c88     3220 bytes (3.1 KB) Read-only Data (Global) __rodata_end__
+10006b80     264 bytes        Read-only Data (Local) __clz_tab
+10000730     256 bytes        Read-only Data (Local) _ZL20piecewise_exp_lut_32
+1000791c     92 bytes         Read-only Data (Local) $d
+10000840     64 bytes         Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000832     14 bytes         Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000830     1 bytes          Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000831     1 bytes          Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+
+🎯 READONLY段模式分析:
+------------------------------------------------------------
+   常量: 1个, 25344 bytes (24.8 KB)
+     • 10000880: 25344 bytes (24.8 KB) - KuiGemm_model_dense_MatMul_model_dense_Relu_model_
+   其他: 8个, 3912 bytes (3.8 KB)
+     • 10006c88: 3220 bytes (3.1 KB) - __rodata_end__
+     • 10006b80: 264 bytes - __clz_tab
+     • 10000730: 256 bytes - _ZL20piecewise_exp_lut_32
+
+📂 BSS 段分析:
+============================================================
+   总符号数量: 8
+   可分析大小: 5
+   总段大小: 1704 bytes (1.7 KB)
+   平均符号大小: 340 bytes
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+10007e70     448 bytes        BSS (Global Uninitialized) kmalloc_cache
+100079c0     400 bytes        BSS (Global Uninitialized) buddy_use
+10007b50     400 bytes        BSS (Global Uninitialized) buddy_addr
+10007ce0     400 bytes        BSS (Global Uninitialized) buddy_order
+10007988     56 bytes         BSS (Global Uninitialized) page_buddy
+
+📂 OTHER 段分析:
+============================================================
+   总符号数量: 2
+   可分析大小: 1
+   总段大小: 196592 bytes (192.0 KB)
+   平均符号大小: 196592 bytes (192.0 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+10000000     196592 bytes (192.0 KB) Absolute Symbol      __rodata_start__
+
+🔍 跨段分析:
+============================================================
+KuiLoong相关符号分布:
+   Text (Global Code): 8个, 720 bytes
+   Read-only Data (Global): 5个, 25424 bytes (24.8 KB)
+
+================================================================================
+CODE段详细符号列表
+================================================================================
+
+📂 CODE 段分析:
+============================================================
+   总符号数量: 81
+   可分析大小: 69
+   总段大小: 9824 bytes (9.6 KB)
+   平均符号大小: 142 bytes
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+0000191a     1316 bytes (1.3 KB) Text (Local Code)    printf_related
+000022ba     934 bytes        Text (Global Code)   __udivdi3
+0000043a     656 bytes        Text (Global Code)   _Z6MatmulPaS_iiii
+00000106     550 bytes        Text (Global Code)   _Z4GemmPaS_iiii
+000015c4     470 bytes        Text (Local Code)    _ZL12_ntoa_formatPFvcPvjjEPcjjS2_jbjjjj
+000011c2     364 bytes        Text (Local Code)    malloc_related
+00000ada     300 bytes        Text (Global Code)   _Z8Softmax8Paii
+000014a4     274 bytes        Text (Global Code)   malloc_related
+0000032c     270 bytes        Text (Global Code)   _Z2FcPaS_S_iiij
+0000000e     248 bytes        Text (Global Code)   main
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+00000000     Unknown      Text (Global Code)   __text_start__
+00000000     14 bytes     Text (Global Code)   _start
+0000000e     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+0000000e     248 bytes    Text (Global Code)   main
+00000106     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+00000106     550 bytes    Text (Global Code)   _Z4GemmPaS_iiii
+0000032c     270 bytes    Text (Global Code)   _Z2FcPaS_S_iiij
+0000043a     656 bytes    Text (Global Code)   _Z6MatmulPaS_iiii
+000006ca     132 bytes    Text (Global Code)   _Z4ReluPaii
+0000074e     194 bytes    Text (Global Code)   _Z6VecAddPaS_ii
+00000810     122 bytes    Text (Global Code)   _Z6VecMulPaS_iii
+0000088a     190 bytes    Text (Global Code)   _Z12VecReduceSumPaiii
+00000948     132 bytes    Text (Global Code)   _Z14CpuReduceSum_MPaiii
+000009cc     134 bytes    Text (Global Code)   _Z14CpuReduceSum_KPaiii
+00000a52     136 bytes    Text (Global Code)   _Z14CpuReduceSum_NPaiii
+00000ada     300 bytes    Text (Global Code)   _Z8Softmax8Paii
+00000c06     180 bytes    Text (Global Code)   Kui_Gemm
+00000cba     176 bytes    Text (Global Code)   Kui_FC
+00000d6a     168 bytes    Text (Global Code)   Kui_Mul
+00000e12     158 bytes    Text (Global Code)   Kui_ReduceSum
+00000eb0     4 bytes      Text (Global Code)   Kui_Relu
+00000eb4     20 bytes     Text (Global Code)   Kui_Softmax
+00000ec8     2 bytes      Text (Global Code)   Kui_Concat
+00000eca     2 bytes      Text (Global Code)   Concat3
+00000ecc     12 bytes     Text (Global Code)   Kui_Add
+00000ed8     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+00000ed8     38 bytes     Text (Global Code)   _Z12virt_to_pagej
+00000efe     24 bytes     Text (Global Code)   _Z15init_page_buddyv
+00000f16     124 bytes    Text (Global Code)   _Z13init_page_mapv
+00000f92     138 bytes    Text (Global Code)   _Z19get_pages_from_listi
+0000101c     146 bytes    Text (Global Code)   _Z17put_pages_to_listP4pagei
+000010ae     4 bytes      Text (Global Code)   _Z12page_addressP4page
+000010b2     52 bytes     Text (Global Code)   _Z11alloc_pagesji
+000010e6     30 bytes     Text (Global Code)   _Z10free_pagesP4pagei
+00001104     20 bytes     Text (Global Code)   _Z14get_free_pagesji
+00001118     16 bytes     Text (Global Code)   _Z14put_free_pagesPvi
+00001128     154 bytes    Text (Global Code)   _Z15get_buddy_orderj
+000011c2     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+000011c2     364 bytes    Text (Local Code)    malloc_related
+0000132e     4 bytes      Text (Global Code)   malloc_related
+00001332     14 bytes     Text (Global Code)   malloc_related
+00001340     144 bytes    Text (Global Code)   _Z4freePv
+000013d0     38 bytes     Text (Global Code)   malloc_related
+000013f6     174 bytes    Text (Global Code)   malloc_related
+000014a4     274 bytes    Text (Global Code)   malloc_related
+000015b6     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+000015b6     12 bytes     Text (Local Code)    _ZL11_out_buffercPvjj
+000015c2     2 bytes      Text (Local Code)    _ZL9_out_nullcPvjj
+000015c4     470 bytes    Text (Local Code)    _ZL12_ntoa_formatPFvcPvjjEPcjjS2_jbjjjj
+0000179a     136 bytes    Text (Local Code)    _ZL10_ntoa_longPFvcPvjjEPcjjmbmjjj
+00001822     230 bytes    Text (Local Code)    _ZL15_ntoa_long_longPFvcPvjjEPcjjybyjjj
+00001908     8 bytes      Text (Local Code)    _ZL9_out_charcPvjj
+00001910     10 bytes     Text (Local Code)    _ZL8_out_fctcPvjj
+0000191a     1316 bytes (1.3 KB) Text (Local Code)    printf_related
+00001e3e     2 bytes      Text (Global Code)   _Z8_putcharc
+00001e40     42 bytes     Text (Global Code)   printf_related
+00001e6a     40 bytes     Text (Global Code)   printf_related
+00001e92     38 bytes     Text (Global Code)   printf_related
+00001eb8     26 bytes     Text (Global Code)   printf_related
+00001ed2     16 bytes     Text (Global Code)   printf_related
+00001ee2     42 bytes     Text (Global Code)   printf_related
+00001f0c     76 bytes     Text (Global Code)   printf_related
+00001f58     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+00001f58     52 bytes     Text (Global Code)   _Z16find_right_orderj
+00001f8c     44 bytes     Text (Global Code)   _Z22kmem_cache_line_objectPvji
+00001fb8     104 bytes    Text (Global Code)   _Z17kmem_cache_createP10kmem_cachejj
+00002020     56 bytes     Text (Global Code)   _Z18kmem_cache_destroyP10kmem_cache
+00002058     14 bytes     Text (Global Code)   _Z15kmem_cache_freeP10kmem_cachePv
+00002066     110 bytes    Text (Global Code)   _Z16kmem_cache_allocP10kmem_cachej
+000020d4     146 bytes    Text (Global Code)   malloc_related
+00002166     196 bytes    Text (Global Code)   malloc_related
+0000222a     20 bytes     Text (Global Code)   _Z5kfreePv
+0000223e     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_c2p0_zmmul1p0_xcvnn1p0
+0000223e     8 bytes      Text (Global Code)   _Z9uart_putci
+00002246     20 bytes     Text (Global Code)   _Z9uart_putsPc
+0000225a     Unknown      Text (Local Code)    $x
+0000225a     96 bytes     Text (Global Code)   main_graph
+000022ba     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_xcvnn
+000022ba     934 bytes    Text (Global Code)   __udivdi3
+00002660     Unknown      Text (Local Code)    $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_xcvnn
+00002660     Unknown      Text (Global Code)   __umoddi3
+
+================================================================================
+DATA段详细符号列表
+================================================================================
+
+📂 DATA 段分析:
+============================================================
+   总符号数量: 1
+   可分析大小: 0
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+10007978     Unknown      Data (Local Initialized) _GLOBAL_OFFSET_TABLE_
+
+================================================================================
+READONLY段详细符号列表
+================================================================================
+
+📂 READONLY 段分析:
+============================================================
+   总符号数量: 12
+   可分析大小: 9
+   总段大小: 29256 bytes (28.6 KB)
+   平均符号大小: 3250 bytes (3.2 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+10000880     25344 bytes (24.8 KB) Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10006c88     3220 bytes (3.1 KB) Read-only Data (Global) __rodata_end__
+10006b80     264 bytes        Read-only Data (Local) __clz_tab
+10000730     256 bytes        Read-only Data (Local) _ZL20piecewise_exp_lut_32
+1000791c     92 bytes         Read-only Data (Local) $d
+10000840     64 bytes         Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000832     14 bytes         Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000830     1 bytes          Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000831     1 bytes          Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+
+🎯 READONLY段模式分析:
+------------------------------------------------------------
+   常量: 1个, 25344 bytes (24.8 KB)
+     • 10000880: 25344 bytes (24.8 KB) - KuiGemm_model_dense_MatMul_model_dense_Relu_model_
+   其他: 8个, 3912 bytes (3.8 KB)
+     • 10006c88: 3220 bytes (3.1 KB) - __rodata_end__
+     • 10006b80: 264 bytes - __clz_tab
+     • 10000730: 256 bytes - _ZL20piecewise_exp_lut_32
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+10000730     256 bytes    Read-only Data (Local) _ZL20piecewise_exp_lut_32
+10000830     Unknown      Read-only Data (Local) $d
+10000830     1 bytes      Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000831     1 bytes      Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000832     14 bytes     Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000840     64 bytes     Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10000880     25344 bytes (24.8 KB) Read-only Data (Global) KuiGemm_model_dense_MatMul_model_dense_R
+10006b80     264 bytes    Read-only Data (Local) __clz_tab
+10006c88     Unknown      Read-only Data (Local) __GNU_EH_FRAME_HDR
+10006c88     3220 bytes (3.1 KB) Read-only Data (Global) __rodata_end__
+1000791c     92 bytes     Read-only Data (Local) $d
+10007978     Unknown      Read-only Data (Global) __data_start__
+
+================================================================================
+BSS段详细符号列表
+================================================================================
+
+📂 BSS 段分析:
+============================================================
+   总符号数量: 8
+   可分析大小: 5
+   总段大小: 1704 bytes (1.7 KB)
+   平均符号大小: 340 bytes
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+10007e70     448 bytes        BSS (Global Uninitialized) kmalloc_cache
+100079c0     400 bytes        BSS (Global Uninitialized) buddy_use
+10007b50     400 bytes        BSS (Global Uninitialized) buddy_addr
+10007ce0     400 bytes        BSS (Global Uninitialized) buddy_order
+10007988     56 bytes         BSS (Global Uninitialized) page_buddy
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+10007988     Unknown      BSS (Global Uninitialized) __bss_start__
+10007988     Unknown      BSS (Global Uninitialized) __data_end__
+10007988     56 bytes     BSS (Global Uninitialized) page_buddy
+100079c0     400 bytes    BSS (Global Uninitialized) buddy_use
+10007b50     400 bytes    BSS (Global Uninitialized) buddy_addr
+10007ce0     400 bytes    BSS (Global Uninitialized) buddy_order
+10007e70     448 bytes    BSS (Global Uninitialized) kmalloc_cache
+10008030     Unknown      BSS (Global Uninitialized) __bss_end__
+
+================================================================================
+OTHER段详细符号列表
+================================================================================
+
+📂 OTHER 段分析:
+============================================================
+   总符号数量: 2
+   可分析大小: 1
+   总段大小: 196592 bytes (192.0 KB)
+   平均符号大小: 196592 bytes (192.0 KB)
+
+🔝 最大的10个符号:
+------------------------------------------------------------
+地址           大小               类型                   符号名
+------------------------------------------------------------
+10000000     196592 bytes (192.0 KB) Absolute Symbol      __rodata_start__
+
+📋 完整符号列表:
+------------------------------------------------------------
+地址           大小           类型                   符号名
+------------------------------------------------------------
+10000000     196592 bytes (192.0 KB) Absolute Symbol      __rodata_start__
+1002fff0     Unknown      Absolute Symbol      linker_stack_start

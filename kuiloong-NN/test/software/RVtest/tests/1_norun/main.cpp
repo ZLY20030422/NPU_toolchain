@@ -1,0 +1,22 @@
+// component
+#include "stdint.h"
+#include "string.h"
+#include "stdlib/printf.hpp"
+#include "stdlib/malloc.hpp"
+#include "common/csr.hpp"
+
+
+void main()
+{
+	// malloc初始化
+	malloc_initial();
+	ACENN_DEBUG("-------- test benchmark start! --------");
+
+	// nothing to run
+
+	ACENN_DEBUG("-------- test benchmark over! --------");
+
+	// 完成NPU的状态转换
+    finish_npu();
+}
+

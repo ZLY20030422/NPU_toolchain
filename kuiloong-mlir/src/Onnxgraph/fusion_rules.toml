@@ -1,0 +1,57 @@
+# Fusion rules are applied in order; order is the priority.
+
+[[rules]]
+name = "gemm_with_bias_quant"
+enabled = true
+pattern = ["Kui_Gemm", "Kui_Add", "Kui_Div", "Kui_Clip", "Kui_Floor"]
+fused_op_type = "Kui_Gemm"
+name_prefix = "KuiGemm"
+extra_inputs = [[1, 1], [2, 1]]
+
+[[rules]]
+name = "gemm_no_bias_quant"
+enabled = true
+pattern = ["Kui_Gemm", "Kui_Div", "Kui_Clip", "Kui_Floor"]
+fused_op_type = "Kui_Gemm_NoBias"
+name_prefix = "KuiGemmNoBias"
+extra_inputs = [[1, 1]]
+
+[[rules]]
+name = "conv_with_bias_quant"
+enabled = true
+pattern = ["Kui_Conv", "Kui_Add", "Kui_Div", "Kui_Clip", "Kui_Floor"]
+fused_op_type = "Kui_Conv"
+name_prefix = "KuiConv"
+extra_inputs = [[1, 1], [2, 1]]
+
+[[rules]]
+name = "conv_no_bias_quant"
+enabled = true
+pattern = ["Kui_Conv", "Kui_Div", "Kui_Clip", "Kui_Floor"]
+fused_op_type = "Kui_Conv_NoBias"
+name_prefix = "KuiConv"
+extra_inputs = [[1, 1]]
+
+[[rules]]
+name = "matmul_quant_to_fc"
+enabled = true
+pattern = ["Kui_MatMul", "Kui_Div", "Kui_Clip", "Kui_Floor"]
+fused_op_type = "Kui_FC"
+name_prefix = "KuiFC"
+extra_inputs = [[1, 1]]
+
+[[rules]]
+name = "relu_unsqueeze"
+enabled = true
+pattern = ["Kui_Relu", "Kui_Unsqueeze"]
+fused_op_type = "Kui_Relu"
+name_prefix = "KuiRelu"
+extra_inputs = []
+
+[[rules]]
+name = "softmax_unsqueeze"
+enabled = true
+pattern = ["Kui_Softmax", "Kui_Unsqueeze"]
+fused_op_type = "Kui_Softmax"
+name_prefix = "Kui_Softmax"
+extra_inputs = []

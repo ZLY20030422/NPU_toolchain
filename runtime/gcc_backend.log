@@ -1,0 +1,39 @@
+[main.cpp : main : 00016] kuiloongNN main() started!
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b0000, size: 10
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b0400, size: 20
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b0800, size: 30
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b0c00, size: 40
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b1000, size: 50
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b1400, size: 60
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b1800, size: 70
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b1c00, size: 80
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b2000, size: 90
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b2400, size: a0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b2800, size: b0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b2c00, size: c0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b3000, size: d0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b3400, size: e0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b3800, size: f0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc_init : 00147] order: 0, address: 100b3c00, size: 100
+[main.cpp : main : 00019] kuiloongNN input/output malloc!
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00054] buddy order: 0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00055] buddy size: 400
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00056] buddy addr: 100b4000
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc : 00161] slab order: 0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc : 00162] slab size: 70
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/slab.cpp : kmalloc : 00163] slab addr: 100b1800
+[main.cpp : main : 00023] kuiloongNN main_graph() started!
+[npu_wapper_if.cpp : Kui_Gemm : 00024] Get in Gemm
+[npu_wapper_if.cpp : Kui_Gemm : 00025] malloc size-- M:8, K:396, N:64
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00054] buddy order: 0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00055] buddy size: 400
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00056] buddy addr: 100b4400
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : free : 00082] free addr: 100b4000
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/vector/relu.hpp : Relu : 00025] Get in Relu
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00054] buddy order: 0
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00055] buddy size: 400
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : malloc : 00056] buddy addr: 100b4000
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : free : 00082] free addr: 100b4400
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : free : 00082] free addr: 100b4000
+[/home/zbn/Simulator/lpnpu/kuiloongNN/acenn/stdlib/malloc.cpp : free : 00082] free addr: 100b4000
+[main.cpp : main : 00030] kuiloongNN main_graph() over!
