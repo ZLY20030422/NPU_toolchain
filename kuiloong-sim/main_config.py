@@ -322,7 +322,9 @@ def main():
 		print(f"CASE FILE IS FROM : firmware/{args.case}/")
 
 	logger= logging.getLogger("main_config")
-	logger.setLevel(logging.INFO)
+	# Device-level INFO emits one line per CSR operation and dominates operator
+	# regression time.  UART PASS/cycle output is written independently.
+	logger.setLevel(logging.WARNING)
 	if not logger.handlers:
 		fh = logging.FileHandler('log/main_running.log', mode='w', encoding='utf-8')
 		fh.setFormatter(logging.Formatter('[%(levelname)s] : %(message)s (line:%(lineno)d [%(filename)s]'))
