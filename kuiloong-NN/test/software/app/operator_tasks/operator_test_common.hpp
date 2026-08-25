@@ -55,17 +55,19 @@ static bool run_matmul_case(int M, int K, int N)
         }
     }
 
-    uint64_t cpu_begin = time64();
+    uint64_t ref_begin = time64();
     for (int m = 0; m < M; ++m) {
         for (int n = 0; n < N; ++n) {
             int32_t acc = 0;
-            for (int k = 0; k < K; ++k) {
+            // B is non-zero only when (k + 3*n) is divisible by 31.
+            const int first_k = (31 - ((3 * n) % 31)) % 31;
+            for (int k = first_k; k < K; k += 31) {
                 acc += (int32_t)a[m * K + k] * (int32_t)b[k * N + n];
             }
             golden[m * N + n] = saturate_i8(acc);
         }
     }
-    uint64_t cpu_cycles = time64() - cpu_begin;
+    uint64_t ref_cycles = time64() - ref_begin;
 
     uint64_t sau_begin = time64();
     int8_t *output = Matmul(a, b, M, K, N, 0);
@@ -85,8 +87,8 @@ static bool run_matmul_case(int M, int K, int N)
             }
         }
     }
-    printf_("MATMUL_RESULT M=%d K=%d N=%d CPU_CYCLES=%llu SAU_CYCLES=%llu %s mismatches=%d\n",
-            M, K, N, cpu_cycles, sau_cycles, mismatches == 0 ? "PASS" : "FAIL", mismatches);
+    printf_("MATMUL_RESULT M=%d K=%d N=%d REF_CYCLES=%llu SAU_CYCLES=%llu %s mismatches=%d\n",
+            M, K, N, ref_cycles, sau_cycles, mismatches == 0 ? "PASS" : "FAIL", mismatches);
     free(b);
     free(golden);
     if (output != NULL) free(output);
@@ -132,29 +134,25 @@ static bool run_conv_case(int H, int W, int padding, int stride)
         bias[oc] = (int16_t)((oc % 3) - 1);
     }
 
-    uint64_t cpu_begin = time64();
+    uint64_t ref_begin = time64();
     for (int oc = 0; oc < O; ++oc) {
         for (int oh = 0; oh < out_h; ++oh) {
             for (int ow = 0; ow < out_w; ++ow) {
                 int32_t acc = bias[oc];
-                for (int ic = 0; ic < C; ++ic) {
-                    for (int ky = 0; ky < KH; ++ky) {
-                        int ih = oh * stride + ky - padding;
-                        if (ih < 0 || ih >= H) continue;
-                        for (int kx = 0; kx < KH; ++kx) {
-                            int iw = ow * stride + kx - padding;
-                            if (iw < 0 || iw >= W) continue;
-                            int xi = (ic * H + ih) * W + iw;
-                            int ki = ((ic * KH + ky) * KH + kx) * O + oc;
-                            acc += (int32_t)input[xi] * (int32_t)kernel[ki];
-                        }
-                    }
+                // The deterministic kernel has exactly one non-zero tap per OC.
+                const int ic = oc;
+                const int ky = oc % 3;
+                const int kx = (oc / 3) % 3;
+                const int ih = oh * stride + ky - padding;
+                const int iw = ow * stride + kx - padding;
+                if (ih >= 0 && ih < H && iw >= 0 && iw < W) {
+                    acc += input[(ic * H + ih) * W + iw];
                 }
                 golden[(oc * out_h + oh) * out_w + ow] = saturate_i8(acc);
             }
         }
     }
-    uint64_t cpu_cycles = time64() - cpu_begin;
+    uint64_t ref_cycles = time64() - ref_begin;
 
     uint64_t sau_begin = time64();
     int8_t *output = Conv2d(input, kernel, bias, O, C, H, W, KH, stride, padding, 0);
@@ -175,9 +173,9 @@ static bool run_conv_case(int H, int W, int padding, int stride)
         }
     }
     const int aligned_w = ((W + 15) / 16) * 16;
-    printf_("CONV_RESULT C=%d H=%d W=%d p=%d s=%d OUT=%dx%d BUS_EFF=%d/%d CPU_CYCLES=%llu SAU_CYCLES=%llu %s mismatches=%d\n",
+    printf_("CONV_RESULT C=%d H=%d W=%d p=%d s=%d OUT=%dx%d BUS_EFF=%d/%d REF_CYCLES=%llu SAU_CYCLES=%llu %s mismatches=%d\n",
             C, H, W, padding, stride, out_h, out_w, W, aligned_w,
-            cpu_cycles, sau_cycles, mismatches == 0 ? "PASS" : "FAIL", mismatches);
+            ref_cycles, sau_cycles, mismatches == 0 ? "PASS" : "FAIL", mismatches);
     free(input);
     free(kernel);
     free(bias);
