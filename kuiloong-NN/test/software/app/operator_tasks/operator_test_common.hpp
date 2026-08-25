@@ -55,7 +55,7 @@ static bool run_matmul_case(int M, int K, int N)
         }
     }
 
-    uint64_t ref_begin = time64();
+    uint32_t ref_begin = (uint32_t)time();
     for (int m = 0; m < M; ++m) {
         for (int n = 0; n < N; ++n) {
             int32_t acc = 0;
@@ -67,12 +67,12 @@ static bool run_matmul_case(int M, int K, int N)
             golden[m * N + n] = saturate_i8(acc);
         }
     }
-    uint64_t ref_cycles = time64() - ref_begin;
+    uint32_t ref_cycles = (uint32_t)time() - ref_begin;
 
-    uint64_t sau_begin = time64();
+    uint32_t sau_begin = (uint32_t)time();
     int8_t *output = Matmul(a, b, M, K, N, 0);
     kuiloong_ace_sau_wait_idle();
-    uint64_t sau_cycles = time64() - sau_begin;
+    uint32_t sau_cycles = (uint32_t)time() - sau_begin;
     int mismatches = 0;
     if (output == NULL) {
         mismatches = d_count;
@@ -87,7 +87,7 @@ static bool run_matmul_case(int M, int K, int N)
             }
         }
     }
-    printf_("MATMUL_RESULT M=%d K=%d N=%d REF_CYCLES=%llu SAU_CYCLES=%llu %s mismatches=%d\n",
+    printf_("MATMUL_RESULT M=%d K=%d N=%d REF_CYCLES=%u SAU_CYCLES=%u %s mismatches=%d\n",
             M, K, N, ref_cycles, sau_cycles, mismatches == 0 ? "PASS" : "FAIL", mismatches);
     free(b);
     free(golden);
@@ -134,7 +134,7 @@ static bool run_conv_case(int H, int W, int padding, int stride)
         bias[oc] = (int16_t)((oc % 3) - 1);
     }
 
-    uint64_t ref_begin = time64();
+    uint32_t ref_begin = (uint32_t)time();
     for (int oc = 0; oc < O; ++oc) {
         for (int oh = 0; oh < out_h; ++oh) {
             for (int ow = 0; ow < out_w; ++ow) {
@@ -152,12 +152,12 @@ static bool run_conv_case(int H, int W, int padding, int stride)
             }
         }
     }
-    uint64_t ref_cycles = time64() - ref_begin;
+    uint32_t ref_cycles = (uint32_t)time() - ref_begin;
 
-    uint64_t sau_begin = time64();
+    uint32_t sau_begin = (uint32_t)time();
     int8_t *output = Conv2d(input, kernel, bias, O, C, H, W, KH, stride, padding, 0);
     kuiloong_ace_sau_wait_idle();
-    uint64_t sau_cycles = time64() - sau_begin;
+    uint32_t sau_cycles = (uint32_t)time() - sau_begin;
     int mismatches = 0;
     if (output == NULL) {
         mismatches = output_count;
@@ -173,7 +173,7 @@ static bool run_conv_case(int H, int W, int padding, int stride)
         }
     }
     const int aligned_w = ((W + 15) / 16) * 16;
-    printf_("CONV_RESULT C=%d H=%d W=%d p=%d s=%d OUT=%dx%d BUS_EFF=%d/%d REF_CYCLES=%llu SAU_CYCLES=%llu %s mismatches=%d\n",
+    printf_("CONV_RESULT C=%d H=%d W=%d p=%d s=%d OUT=%dx%d BUS_EFF=%d/%d REF_CYCLES=%u SAU_CYCLES=%u %s mismatches=%d\n",
             C, H, W, padding, stride, out_h, out_w, W, aligned_w,
             ref_cycles, sau_cycles, mismatches == 0 ? "PASS" : "FAIL", mismatches);
     free(input);

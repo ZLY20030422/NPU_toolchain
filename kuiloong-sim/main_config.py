@@ -245,6 +245,9 @@ def sim(config: SimulatorConfig, logger: logging.Logger):
 						running = sau.status.running
 
 				spirit.peripherals_req = 5
+			if (spirit.trap == 1 or spirit.trap == 2) and not config.interactive:
+				spirit.trap = 1
+				break
 			if spirit.trap == 1 or spirit.trap == 2:
 				while 1:
 					command = input(REDC + "wait your command:" + RESETC)

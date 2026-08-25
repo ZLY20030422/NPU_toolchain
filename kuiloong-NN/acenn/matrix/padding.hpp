@@ -139,7 +139,10 @@ static inline void PaddingTileCpuRow(int8_t *input_block, int8_t *out_row,
 void PaddingTile(int8_t *input_block, int8_t *output_vector, int in_C, int in_H, int in_W,
                  int padded_row_start, int tile_H, int padding, int tile_W_pitch)
 {
-    if (padding != 0 && padding != 1)
+    // Non-128-bit logical rows can start on a different lane for each
+    // channel/row.  Use an explicit copy so tail lanes are always zero and
+    // never leak into the following convolution window.
+    if ((in_W & 15) != 0 || (padding != 0 && padding != 1))
     {
         for (int j = 0; j < in_C; ++j)
         {

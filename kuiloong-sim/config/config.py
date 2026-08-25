@@ -9,6 +9,7 @@ class SimulatorConfig:
     # the legacy loop.  Keep it opt-in for operator regressions; UART results
     # and cycle accounting remain enabled.
     trace_enabled: bool = False
+    interactive: bool = False
 
     log_file: str = "log/main_running.log"
     gcc_log: str = "log/gcc_backend.log"
