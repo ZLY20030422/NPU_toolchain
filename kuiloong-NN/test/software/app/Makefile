@@ -9,7 +9,12 @@ LDFLAGS=-MD -Os -ffreestanding -nostdlib -Wl,-Bstatic,-T,$(SCRIPT_DIR)/firmware.
 LDFLAGS+=-Xlinker -verbose -ffunction-sections -fdata-sections -Wl,--gc-sections
 		
 TARGET=firmware.elf
+TASK_SOURCE?=
+ifeq ($(strip $(TASK_SOURCE)),)
 C_FILE=$(wildcard *.cpp)
+else
+C_FILE=$(TASK_SOURCE)
+endif
 C_FILE+=$(wildcard ./benchmark/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/common/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/stdlib/*.cpp)
