@@ -284,13 +284,16 @@ def sim(config: SimulatorConfig, logger: logging.Logger):
 								break
 					else:
 						debug_print("get a error command!\n", YELLOWC)
-			# cpu trace log
-			with open(trace_log_path, "a+") as trace_log_file:
-				trace_pc_bits = spirit.get_current_pc()
-				trace_log_file.write(f"{trace_pc_bits:08x}\n")
-			with open(tracename_log_path, "a+") as tracename_log_file:
-				trace_pc_name = spirit.get_current_instr()
-				tracename_log_file.write(f"{trace_pc_name}\n")
+			# Full instruction tracing is useful for debugging but prohibitively
+			# expensive for operator regressions.  UART logs and cycle counters do
+			# not depend on these files.
+			if config.trace_enabled:
+				with open(trace_log_path, "a+") as trace_log_file:
+					trace_pc_bits = spirit.get_current_pc()
+					trace_log_file.write(f"{trace_pc_bits:08x}\n")
+				with open(tracename_log_path, "a+") as tracename_log_file:
+					trace_pc_name = spirit.get_current_instr()
+					tracename_log_file.write(f"{trace_pc_name}\n")
 		break
 	# 5、打印运行时间
 	cpu_runtime = spirit.get_csr(1)
