@@ -123,13 +123,6 @@ static bool Conv2dOutputShape(int32_t in_H, int32_t in_W, int32_t kernel_H,
     {
         return false;
     }
-    if (kernel_H == 3 && Stride == 2 && padding == 0)
-    {
-        *out_H = (in_H - 1) / Stride + 1;
-        *out_W = (in_W - 1) / Stride + 1;
-        return true;
-    }
-
     const int numerator_H = in_H + 2 * padding - kernel_H;
     const int numerator_W = in_W + 2 * padding - kernel_H;
     if (numerator_H < 0 || numerator_W < 0)
