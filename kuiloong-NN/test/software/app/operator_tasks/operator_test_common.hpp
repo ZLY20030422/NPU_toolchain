@@ -5,8 +5,16 @@
 #include "stdlib/malloc.hpp"
 #include "stdlib/printf.hpp"
 #include "stdlib/time.hpp"
-#include "matrix/matmul.hpp"
-#include "matrix/conv2d.hpp"
+#include "common/xcvnn.hpp"
+
+// Implementations are compiled once by acenn/wrapper/npu_wapper_if.cpp.
+// Keep declarations here to avoid including definition-style ACENN headers in
+// the test translation unit and creating duplicate linker symbols.
+int8_t *Matmul(int8_t *input_blockA, int8_t *input_blockB,
+               int M, int K, int N, int cutbit);
+int8_t *Conv2d(int8_t *input_block, int8_t *kernel_block, int16_t *bias,
+               int32_t out_C, int32_t in_C, int32_t in_H, int32_t in_W,
+               int32_t kernel_H, int32_t Stride, int32_t padding, int32_t Cutbit);
 
 namespace operator_test {
 
