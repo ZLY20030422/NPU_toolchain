@@ -60,6 +60,7 @@ def sim(config: SimulatorConfig, logger: logging.Logger):
 	os.makedirs(os.path.dirname(config.trace_log), exist_ok=True)
 	with open(config.trace_log, "w") as f:
 		pass
+	trace_log_file = open(config.trace_log, "a+", buffering=64 * 1024) if config.spiritverbose else None
 
 	logger.info("program start init!")
 	# cpu init
@@ -577,11 +578,13 @@ def sim(config: SimulatorConfig, logger: logging.Logger):
 				logger.info(f"Exit by ctrlreg! Software Simulation error!\n")
 				break  # exit with error
 
-			# cpu trace log
-			with open(config.trace_log, "a+") as trace_log_file:
+			# Keep tracing off the hot path unless it was explicitly requested.
+			if trace_log_file is not None:
 				trace_pc_bits = spirit.get_current_pc()
-				trace_log_file.write(f"{trace_pc_bits:08x}\n") if config.spiritverbose else None
+				trace_log_file.write(f"{trace_pc_bits:08x}\n")
 		break
+	if trace_log_file is not None:
+		trace_log_file.close()
 	# 5、打印运行时间
 	cpu_runtime = spirit.get_csr(1)
 	run_time.accumulate_cpu_time(cpu_runtime)

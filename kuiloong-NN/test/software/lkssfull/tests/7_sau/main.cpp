@@ -6,8 +6,11 @@
 #include "stdlib/malloc.hpp"
 #include "common/xcvnn.hpp"
 #include "common/csr.hpp"
-#include "matrix/gemm.hpp"
-#include "matrix/fc.hpp"
+
+// Matrix implementation headers define non-inline functions. The build also
+// compiles acenn/wrapper/npu_wapper_if.cpp, so tests use declarations here.
+int8_t *Gemm_i8(int8_t *input_blockA, int8_t *input_blockB,
+                int16_t *input_bias, int M, int K, int N, int16_t cutbit);
 
 /*
 这是一个RV程序模版，请在此基础上做程序开发，构建测试案例命令：
@@ -130,19 +133,20 @@ void test_gemm(){
 
 	ACENN_DEBUG("Start GEMM: [%d x %d] * [%d x %d]", M, K, K, N);
 
-	// 4. 调用 Gemm_i 函数
-	int8_t *result = Gemm_i16(matrixA, matrixB, M, K, N, cutbit);
+    // Gemm_i8 is the current int8 SAU API. This test uses zero bias.
+    static int16_t bias_data[16] = {0};
+    int8_t *result = Gemm_i8(matrixA, matrixB, bias_data, M, K, N, cutbit);
+    kuiloong_ace_sau_wait_idle();
 
 	if (result == NULL) {
         ACENN_DEBUG("GEMM failed, No Result");
         set_npu_error();
     } else {
         bool pass=true;
-        for(int i=0;i<128;++i){if(result[i]!=expected_output[i]){pass=false;ACENN_DEBUG("Mismatch[%d]: ref=%d sa=%d", i, expected_output[i], result[i]);}}
+        for(int i=0;i<M*N;++i){if(result[i]!=expected_output[i]){pass=false;ACENN_DEBUG("Mismatch[%d]: ref=%d sa=%d", i, expected_output[i], result[i]);}}
         ACENN_DEBUG(pass?"PASS minimum_matmul_multi":"FAIL minimum_matmul_multi");
         // 释放结果内存
         free(result);
-        free(matrixA);
         free(matrixB);
     }
 }
@@ -2517,4 +2521,3 @@ void main()
 
     finish_npu();
 }
-

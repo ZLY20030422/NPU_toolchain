@@ -23,7 +23,7 @@ C_FILE+=$(wildcard $(INCLUDE_DIR)/common/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/stdlib/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/scalar/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/wrapper/*.cpp)
-LINK_FILE=$(realpath $(SRC_DIR)/model_inference.lds)
+LINK_FILE=$(if $(wildcard $(SRC_DIR)/model_inference.lds),$(realpath $(SRC_DIR)/model_inference.lds),$(realpath ./model_inference.lds))
 ASM_FILE=$(realpath ./common/start.S)
 NN_FILE=$(if $(NN_DIR),$(wildcard $(NN_DIR)/*.o),)
 PACKED_SLICE_WEIGHTS ?= 0
@@ -49,6 +49,7 @@ LDFLAGS+=-Xlinker -verbose -Wl,--gc-sections
 # extern Param
 COMPILE_MACRO1:=AA
 COMPILE_MACRO2:=BB
+COMPILE_DEFINES = $(foreach macro,$(strip $(COMPILE_MACRO1) $(COMPILE_MACRO2)),-D$(macro))
 
 # 确保 build 文件夹存在
 build:
@@ -59,16 +60,16 @@ build:
 
 # 修改规则，将 .o 文件生成到 build 文件夹下且文件名不带路径前缀
 %.o: %.cpp | $(BUILD_DIR)
-	$(CC) -mabi=$(ABI) -march=$(ARCH) $(CFLAGS) $< -o $@ -D $(COMPILE_MACRO1) -D $(COMPILE_MACRO2)
+	$(CC) -mabi=$(ABI) -march=$(ARCH) $(CFLAGS) $< -o $@ $(COMPILE_DEFINES)
 
 %.o: %.S | $(BUILD_DIR)
-	$(CC) -mabi=$(ABI) -march=$(ARCH) $(CFLAGS) $< -o $@ -D $(COMPILE_MACRO1) -D $(COMPILE_MACRO2)
+	$(CC) -mabi=$(ABI) -march=$(ARCH) $(CFLAGS) $< -o $@ $(COMPILE_DEFINES)
 
 $(PACKED_WEIGHTS_ASM): build $(NN_FILE)
 	$(PYTHON) $(SCRIPT_DIR)/pack_slice_weights.py --nn-dir $(NN_DIR) --out-dir $(PACKED_DIR) --objcopy $(OBJCOPY) --asm-out $(PACKED_WEIGHTS_ASM) --report-out $(PACKED_WEIGHTS_REPORT)
 
 $(PACKED_WEIGHTS_OBJ): $(PACKED_WEIGHTS_ASM)
-	$(CC) -mabi=$(ABI) -march=$(ARCH) $(CFLAGS) $< -o $@ -D $(COMPILE_MACRO1) -D $(COMPILE_MACRO2)
+	$(CC) -mabi=$(ABI) -march=$(ARCH) $(CFLAGS) $< -o $@ $(COMPILE_DEFINES)
 
 # 静态链接库只能加在后面
 all: build $(patsubst %.cpp,%.o,$(C_FILE)) $(patsubst %.S,%.o,$(ASM_FILE)) $(PACKED_LINK_OBJS)

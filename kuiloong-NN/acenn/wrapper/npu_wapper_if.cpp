@@ -169,6 +169,17 @@ extern "C" {
 		return Gemm_i8_unpadded_packedB(MA, MB, MC, M, K, N, cutbit);
 	}
 
+	// Submit one packed [16, K] x [K, 16] tile without allocating a full
+	// logical matrix. This is required when the complete B matrix is larger
+	// than a physical SRAM bank.
+	int Kui_Gemm_i8_Tile(int8_t* MA, int8_t* MB, int16_t* MC,
+						 int8_t* MD, int K, int cutbit) {
+		if (MA == nullptr || MB == nullptr || MC == nullptr || MD == nullptr) {
+			return 0;
+		}
+		return Gemm_i8_run_tile(MA, MB, MC, MD, K, (int16_t)cutbit) ? 1 : 0;
+	}
+
 	int8_t* Kui_Gemm_NoBias(int8_t* MA, int8_t* MB, int16_t* Div, int M, int K, int N, int clip) {
 		(void)clip;
 		if (MA == nullptr || MB == nullptr || Div == nullptr) {

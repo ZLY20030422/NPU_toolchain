@@ -181,9 +181,12 @@ if __name__ == "__main__":
     all_matches = extract_matches(text)
     malloc_size = process_matches(all_matches)
     
-    print(f"✓ 提取到 {len(all_matches)} 条内存操作记录")
-    max_memory = max(malloc_size) if malloc_size else 0
-    print(f"✓ 最大内存使用量: {max_memory} bytes ({max_memory/1024:.2f} KB)")
+    if all_matches:
+        print(f"✓ 提取到 {len(all_matches)} 条堆分配/释放记录")
+        max_memory = max(malloc_size) if malloc_size else 0
+        print(f"✓ 动态堆峰值: {max_memory} bytes ({max_memory/1024:.2f} KB)")
+    else:
+        print("ℹ 未检测到 ff_malloc/ff_free 日志；动态堆峰值不可用（不代表总内存为 0）")
     
     # 确保输出目录存在
     os.makedirs(args.output_dir, exist_ok=True)
