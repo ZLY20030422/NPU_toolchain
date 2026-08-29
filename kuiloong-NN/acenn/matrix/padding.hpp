@@ -188,6 +188,16 @@ void PaddingTile(int8_t *input_block, int8_t *output_vector, int in_C, int in_H,
                 continue;
             }
 
+            // The vector copy below only writes the rounded source width.  For
+            // stride-2 the NPU input pitch can be much wider, and the kernel
+            // legitimately reads the right-hand halo for the final output.
+            // Clear the complete row first so that halo is always zero rather
+            // than data left behind by a previous tile/allocation.
+            for (int x = 0; x < tile_W_pitch; ++x)
+            {
+                out_row[x] = 0;
+            }
+
             if (!scalar_cfg)
             {
                 kuiloong_ace_veu_wait_idle();

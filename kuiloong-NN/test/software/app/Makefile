@@ -9,12 +9,13 @@ LDFLAGS=-MD -Os -ffreestanding -nostdlib -Wl,-Bstatic,-T,$(SCRIPT_DIR)/firmware.
 LDFLAGS+=-Xlinker -verbose -ffunction-sections -fdata-sections -Wl,--gc-sections
 		
 TARGET=firmware.elf
-C_FILE=$(wildcard *.cpp)
+C_FILE=$(wildcard ./operator_tasks/full_operator_suite.cpp)
 C_FILE+=$(wildcard ./benchmark/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/common/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/stdlib/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/scalar/*.cpp)
-C_FILE+=$(wildcard $(INCLUDE_DIR)/wrapper/*.cpp)
+# full_operator_suite.cpp uses the matrix headers directly.  Do not also link
+# wrapper translation units, which include the same header-defined operators.
 ASM_FILE=$(realpath ./start.S)
 LINK_FILE=firmware.lds
 INCLUDE_DIR=$(realpath ../../../acenn)

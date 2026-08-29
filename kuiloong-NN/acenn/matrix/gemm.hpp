@@ -219,7 +219,8 @@ enum Gemm_i8_b_layout {
 };
 
 static inline bool Gemm_i8_run_tile(int8_t *input_blockA, int8_t *input_blockB, int16_t *input_bias,
-									 int8_t *output_blockD, int K_i, int16_t cutbit, int b_x_tiles = 1) {
+									 int8_t *output_blockD, int K_i, int16_t cutbit, int b_x_tiles = 1,
+									 bool wait_before = true) {
 	const int us=16;
 	if (input_blockA == NULL || input_blockB == NULL || input_bias == NULL || output_blockD == NULL || K_i <= 0 || b_x_tiles <= 0) {
 		return false;
@@ -256,7 +257,9 @@ static inline bool Gemm_i8_run_tile(int8_t *input_blockA, int8_t *input_blockB, 
 	ins8 = (bias_address & 0xFFFFF) | ((work_mode & 0x3) << 20) | ((flow_mode & 0x3) << 22) | ((flow_loop_times & 0x3F) << 24);
 	ins7 = (1 & 0x1) | ((id & 0xFF) << 1) | ((d_addr & 0xFFFFF) << 9);
 
-	kuiloong_ace_sau_wait_idle();
+	if (wait_before) {
+		kuiloong_ace_sau_wait_idle();
+	}
 	__kuiloong_ace_msetins1(ins1, ins2);
 	__kuiloong_ace_msetins2(ins3, ins4);
 	__kuiloong_ace_msetins3(ins5, ins6);

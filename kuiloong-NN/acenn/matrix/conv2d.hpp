@@ -247,7 +247,10 @@ int8_t *Conv2dTo(int8_t *input_block, int8_t *kernel_block, int16_t *bias,
 #endif
 
     const int max_tile_out_H = KUILOONG_CONV2D_PAD_TILE_OUT_H;
-    const int max_tile_input_H = (max_tile_out_H - 1) * Stride + kernel_H;
+    const int max_tile_input_H_min = (max_tile_out_H - 1) * Stride + kernel_H;
+    const int max_tile_input_H = (Stride == 2)
+                                   ? PaddingRoundUp(max_tile_input_H_min, 2)
+                                   : max_tile_input_H_min;
     if (max_tile_out_H <= 0 || max_tile_out_H > 255 || max_tile_input_H > 255)
     {
         ACENN_DEBUG("❌ Conv tile shape error: tile_out_H=%d, tile_input_H=%d",
@@ -273,6 +276,7 @@ int8_t *Conv2dTo(int8_t *input_block, int8_t *kernel_block, int16_t *bias,
             free(padded_tile);
             return NULL;
         }
+        Gemm_i8_zero_i8(npu_output, npu_output_bytes);
     }
 
     const bool inplace_tiled_halo = (input_block_p == output_blockD &&
@@ -305,6 +309,10 @@ int8_t *Conv2dTo(int8_t *input_block, int8_t *kernel_block, int16_t *bias,
             current_tile_out_H = out_H - tile_h;
         }
         int current_tile_input_H = (current_tile_out_H - 1) * Stride + kernel_H;
+        if (Stride == 2)
+        {
+            current_tile_input_H = PaddingRoundUp(current_tile_input_H, 2);
+        }
         int padded_row_start = tile_h * Stride;
 
         PaddingTile(input_block_p, padded_tile, in_C, in_H, in_W,
@@ -373,6 +381,9 @@ int8_t *Conv2d(int8_t *input_block, int8_t *kernel_block, int16_t *bias,
         ACENN_DEBUG_LITE("❌ Conv MALLOC FAILED! Not enough memory for %d bytes", output_bytes);
         return NULL;
     }
+    // Stride-2 edge lanes may use partial write masks, so recycled heap data
+    // must be cleared before the first accumulation pass.
+    Gemm_i8_zero_i8(output_blockD, output_bytes);
 
     int8_t *result = Conv2dTo(input_block, kernel_block, bias, output_blockD,
                               out_C, in_C, in_H, in_W, kernel_H, Stride, padding, Cutbit);

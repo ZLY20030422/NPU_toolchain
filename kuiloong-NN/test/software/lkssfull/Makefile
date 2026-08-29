@@ -22,10 +22,12 @@ C_FILE+=$(wildcard $(INCLUDE_DIR)/dma/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/common/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/stdlib/*.cpp)
 C_FILE+=$(wildcard $(INCLUDE_DIR)/scalar/*.cpp)
-C_FILE+=$(wildcard $(INCLUDE_DIR)/wrapper/*.cpp)
-LINK_FILE=$(realpath $(SRC_DIR)/model_inference.lds)
 ASM_FILE=$(realpath ./common/start.S)
 NN_FILE=$(if $(NN_DIR),$(wildcard $(NN_DIR)/*.o),)
+ifneq ($(strip $(NN_FILE)),)
+C_FILE+=$(wildcard $(INCLUDE_DIR)/wrapper/*.cpp)
+endif
+LINK_FILE=$(or $(realpath $(SRC_DIR)/model_inference.lds),$(realpath tests/vww_32_0511_32K/model_inference.lds))
 PACKED_SLICE_WEIGHTS ?= 0
 PACKED_DIR=$(BUILD_DIR)/packed
 PACKED_WEIGHTS_ASM=$(PACKED_DIR)/slice_weights_packed.S
