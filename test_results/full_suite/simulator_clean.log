@@ -1,0 +1,15 @@
+make: Entering directory '/workdir/gitee_toolchain/kuiloong-sim'
+cd ./src/Spirit && make clean_cpu
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-sim/src/Spirit'
+rm -rf *.cxx *_Emulator.py *.o *.so __pycache__
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim/src/Spirit'
+cd ./src/Device && make clean_device
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-sim/src/Device'
+rm -rf *.cxx *.py *.o *.so __pycache__
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim/src/Device'
+cd ./src/UART && make clean_uart
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-sim/src/UART'
+rm -rf *.cxx *.py *.o *.so __pycache__
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim/src/UART'
+rm -vrf *.log
+make: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim'
