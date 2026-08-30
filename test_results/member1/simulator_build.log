@@ -1,0 +1,307 @@
+make: Entering directory '/workdir/gitee_toolchain/kuiloong-sim'
+cd ./src/Spirit && make swig_cpu -B
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-sim/src/Spirit'
+swig -c++ -python Spirit.i
+Spirit.hpp:139: Warning 325: Nested struct not currently supported (Spirit_Observe ignored)
+Spirit.hpp:144: Warning 325: Nested struct not currently supported (Peripherals_Baseaddr ignored)
+Spirit.hpp:153: Warning 325: Nested struct not currently supported (Peripherals_Bus ignored)
+Spirit.hpp:166: Warning 325: Nested struct not currently supported (CSR_Bus ignored)
+Spirit.hpp:172: Warning 325: Nested struct not currently supported (CSR ignored)
+gcc -c -fpic Spirit.cpp Spirit_wrap.cxx -I/tools/ic/python310/include/python3.10
+Spirit.cpp: In member function 'void Spirit::emulator_init()':
+Spirit.cpp:69:39: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   69 |     this->spirit_observe.instr_name = "nop";
+      |                                       ^~~~~
+Spirit.cpp: In member function 'void Spirit::emulate()':
+Spirit.cpp:525:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  525 |         this->spirit_observe.instr_name = "lui";
+      |                                           ^~~~~
+Spirit.cpp:528:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  528 |         this->spirit_observe.instr_name = "auipc";
+      |                                           ^~~~~~~
+Spirit.cpp:531:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  531 |         this->spirit_observe.instr_name = "jal";
+      |                                           ^~~~~
+Spirit.cpp:553:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  553 |         this->spirit_observe.instr_name = "jalr";
+      |                                           ^~~~~~
+Spirit.cpp:580:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  580 |         this->spirit_observe.instr_name = "beq";
+      |                                           ^~~~~
+Spirit.cpp:613:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  613 |         this->spirit_observe.instr_name = "bne";
+      |                                           ^~~~~
+Spirit.cpp:646:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  646 |         this->spirit_observe.instr_name = "blt";
+      |                                           ^~~~~
+Spirit.cpp:679:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  679 |         this->spirit_observe.instr_name = "bge";
+      |                                           ^~~~~
+Spirit.cpp:712:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  712 |         this->spirit_observe.instr_name = "bltu";
+      |                                           ^~~~~~
+Spirit.cpp:745:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  745 |         this->spirit_observe.instr_name = "bgeu";
+      |                                           ^~~~~~
+Spirit.cpp:778:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  778 |         this->spirit_observe.instr_name = "lb";
+      |                                           ^~~~
+Spirit.cpp:834:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  834 |         this->spirit_observe.instr_name = "lh";
+      |                                           ^~~~
+Spirit.cpp:884:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  884 |         this->spirit_observe.instr_name = "lw";
+      |                                           ^~~~
+Spirit.cpp:929:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  929 |         this->spirit_observe.instr_name = "lbu";
+      |                                           ^~~~~
+Spirit.cpp:985:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  985 |         this->spirit_observe.instr_name = "lhu";
+      |                                           ^~~~~
+Spirit.cpp:1035:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1035 |         this->spirit_observe.instr_name = "sb";
+      |                                           ^~~~
+Spirit.cpp:1097:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1097 |         this->spirit_observe.instr_name = "sh";
+      |                                           ^~~~
+Spirit.cpp:1159:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1159 |         this->spirit_observe.instr_name = "sw";
+      |                                           ^~~~
+Spirit.cpp:1205:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1205 |         this->spirit_observe.instr_name = "addi";
+      |                                           ^~~~~~
+Spirit.cpp:1230:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1230 |         this->spirit_observe.instr_name = "slti";
+      |                                           ^~~~~~
+Spirit.cpp:1255:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1255 |         this->spirit_observe.instr_name = "sltiu";
+      |                                           ^~~~~~~
+Spirit.cpp:1280:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1280 |         this->spirit_observe.instr_name = "xori";
+      |                                           ^~~~~~
+Spirit.cpp:1305:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1305 |         this->spirit_observe.instr_name = "ori";
+      |                                           ^~~~~
+Spirit.cpp:1330:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1330 |         this->spirit_observe.instr_name = "andi";
+      |                                           ^~~~~~
+Spirit.cpp:1355:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1355 |         this->spirit_observe.instr_name = "slli";
+      |                                           ^~~~~~
+Spirit.cpp:1360:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1360 |         this->spirit_observe.instr_name = "srli";
+      |                                           ^~~~~~
+Spirit.cpp:1365:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1365 |         this->spirit_observe.instr_name = "srai";
+      |                                           ^~~~~~
+Spirit.cpp:1404:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1404 |         this->spirit_observe.instr_name = "add";
+      |                                           ^~~~~
+Spirit.cpp:1407:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1407 |         this->spirit_observe.instr_name = "sub";
+      |                                           ^~~~~
+Spirit.cpp:1410:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1410 |         this->spirit_observe.instr_name = "sll";
+      |                                           ^~~~~
+Spirit.cpp:1413:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1413 |         this->spirit_observe.instr_name = "slt";
+      |                                           ^~~~~
+Spirit.cpp:1416:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1416 |         this->spirit_observe.instr_name = "sltu";
+      |                                           ^~~~~~
+Spirit.cpp:1419:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1419 |         this->spirit_observe.instr_name = "xor";
+      |                                           ^~~~~
+Spirit.cpp:1422:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1422 |         this->spirit_observe.instr_name = "srl";
+      |                                           ^~~~~
+Spirit.cpp:1427:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1427 |         this->spirit_observe.instr_name = "sra";
+      |                                           ^~~~~
+Spirit.cpp:1466:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1466 |         this->spirit_observe.instr_name = "or";
+      |                                           ^~~~
+Spirit.cpp:1469:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1469 |         this->spirit_observe.instr_name = "and";
+      |                                           ^~~~~
+Spirit.cpp:1472:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1472 |         this->spirit_observe.instr_name = "fence";
+      |                                           ^~~~~~~
+Spirit.cpp:1474:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1474 |         this->spirit_observe.instr_name = "fence.i";
+      |                                           ^~~~~~~~~
+Spirit.cpp:1476:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1476 |         this->spirit_observe.instr_name = "ecall";
+      |                                           ^~~~~~~
+Spirit.cpp:1478:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1478 |         this->spirit_observe.instr_name = "ebreak";
+      |                                           ^~~~~~~~
+Spirit.cpp:1482:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1482 |         this->spirit_observe.instr_name = "csrrw";
+      |                                           ^~~~~~~
+Spirit.cpp:1491:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1491 |         this->spirit_observe.instr_name = "csrrs";
+      |                                           ^~~~~~~
+Spirit.cpp:1500:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1500 |         this->spirit_observe.instr_name = "csrrc";
+      |                                           ^~~~~~~
+Spirit.cpp:1509:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1509 |         this->spirit_observe.instr_name = "csrrwi";
+      |                                           ^~~~~~~~
+Spirit.cpp:1511:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1511 |         this->spirit_observe.instr_name = "csrrsi";
+      |                                           ^~~~~~~~
+Spirit.cpp:1513:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1513 |         this->spirit_observe.instr_name = "csrrci";
+      |                                           ^~~~~~~~
+Spirit.cpp:1515:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1515 |         this->spirit_observe.instr_name = "mul";
+      |                                           ^~~~~
+Spirit.cpp:1518:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1518 |         this->spirit_observe.instr_name = "mulh";
+      |                                           ^~~~~~
+Spirit.cpp:1589:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1589 |         this->spirit_observe.instr_name = "mulhsu";
+      |                                           ^~~~~~~~
+Spirit.cpp:1628:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1628 |         this->spirit_observe.instr_name = "mulhu";
+      |                                           ^~~~~~~
+Spirit.cpp:1635:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1635 |         this->spirit_observe.instr_name = "div";
+      |                                           ^~~~~
+Spirit.cpp:1712:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1712 |         this->spirit_observe.instr_name = "divu";
+      |                                           ^~~~~~
+Spirit.cpp:1723:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1723 |         this->spirit_observe.instr_name = "rem";
+      |                                           ^~~~~
+Spirit.cpp:1800:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1800 |         this->spirit_observe.instr_name = "remu";
+      |                                           ^~~~~~
+Spirit.cpp:1811:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1811 |         this->spirit_observe.instr_name = "vorcsr";
+      |                                           ^~~~~~~~
+Spirit.cpp:1820:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1820 |         this->spirit_observe.instr_name = "vandcsr";
+      |                                           ^~~~~~~~~
+Spirit.cpp:1829:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1829 |         this->spirit_observe.instr_name = "vsetcsr";
+      |                                           ^~~~~~~~~
+Spirit.cpp:1838:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1838 |         this->spirit_observe.instr_name = "vgetcsr";
+      |                                           ^~~~~~~~~
+Spirit.cpp:1847:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1847 |         this->spirit_observe.instr_name = "vadd";
+      |                                           ^~~~~~
+Spirit.cpp:1857:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1857 |         this->spirit_observe.instr_name = "vsub";
+      |                                           ^~~~~~
+Spirit.cpp:1867:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1867 |         this->spirit_observe.instr_name = "vmin";
+      |                                           ^~~~~~
+Spirit.cpp:1877:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1877 |         this->spirit_observe.instr_name = "vmax";
+      |                                           ^~~~~~
+Spirit.cpp:1887:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1887 |         this->spirit_observe.instr_name = "vredmin";
+      |                                           ^~~~~~~~~
+Spirit.cpp:1897:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1897 |         this->spirit_observe.instr_name = "vredmax";
+      |                                           ^~~~~~~~~
+Spirit.cpp:1907:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1907 |         this->spirit_observe.instr_name = "vand";
+      |                                           ^~~~~~
+Spirit.cpp:1917:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1917 |         this->spirit_observe.instr_name = "vor";
+      |                                           ^~~~~
+Spirit.cpp:1927:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1927 |         this->spirit_observe.instr_name = "vxor";
+      |                                           ^~~~~~
+Spirit.cpp:1937:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1937 |         this->spirit_observe.instr_name = "vslideup";
+      |                                           ^~~~~~~~~~
+Spirit.cpp:1947:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1947 |         this->spirit_observe.instr_name = "vslidedown";
+      |                                           ^~~~~~~~~~~~
+Spirit.cpp:1957:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1957 |         this->spirit_observe.instr_name = "vmv";
+      |                                           ^~~~~
+Spirit.cpp:1967:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1967 |         this->spirit_observe.instr_name = "vssrl";
+      |                                           ^~~~~~~
+Spirit.cpp:1977:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1977 |         this->spirit_observe.instr_name = "vssra";
+      |                                           ^~~~~~~
+Spirit.cpp:1987:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 1987 |         this->spirit_observe.instr_name = "vnclip";
+      |                                           ^~~~~~~~
+Spirit.cpp:2007:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2007 |         this->spirit_observe.instr_name = "vredsum";
+      |                                           ^~~~~~~~~
+Spirit.cpp:2017:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2017 |         this->spirit_observe.instr_name = "vcompress";
+      |                                           ^~~~~~~~~~~
+Spirit.cpp:2027:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2027 |         this->spirit_observe.instr_name = "vmac";
+      |                                           ^~~~~~
+Spirit.cpp:2047:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2047 |         this->spirit_observe.instr_name = "vmul";
+      |                                           ^~~~~~
+Spirit.cpp:2077:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2077 |         this->spirit_observe.instr_name = "msetins1";
+      |                                           ^~~~~~~~~~
+Spirit.cpp:2087:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2087 |         this->spirit_observe.instr_name = "mgetins1lsb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2097:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2097 |         this->spirit_observe.instr_name = "mgetins1msb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2107:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2107 |         this->spirit_observe.instr_name = "msetins2";
+      |                                           ^~~~~~~~~~
+Spirit.cpp:2117:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2117 |         this->spirit_observe.instr_name = "mgetins2lsb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2127:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2127 |         this->spirit_observe.instr_name = "mgetins2msb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2137:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2137 |         this->spirit_observe.instr_name = "msetins3";
+      |                                           ^~~~~~~~~~
+Spirit.cpp:2147:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2147 |         this->spirit_observe.instr_name = "mgetins3lsb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2157:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2157 |         this->spirit_observe.instr_name = "mgetins3msb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2167:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2167 |         this->spirit_observe.instr_name = "msetins4";
+      |                                           ^~~~~~~~~~
+Spirit.cpp:2177:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2177 |         this->spirit_observe.instr_name = "mgetins4lsb";
+      |                                           ^~~~~~~~~~~~~
+Spirit.cpp:2187:43: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+ 2187 |         this->spirit_observe.instr_name = "mgetins4msb";
+      |                                           ^~~~~~~~~~~~~
+gcc -shared  Spirit.o Spirit_wrap.o -o _Spirit_Emulator.so -lstdc++
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim/src/Spirit'
+cd ./src/Device && make swig_device -B
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-sim/src/Device'
+swig -c++ -python Device.i
+gcc -c -fpic Device.cpp Device_wrap.cxx -I/tools/ic/python310/include/python3.10
+gcc -shared  Device.o Device_wrap.o -o _Device_Emulator.so -lstdc++
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim/src/Device'
+cd ./src/UART && make swig_uart -B
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-sim/src/UART'
+swig -c++ -python UART.i
+gcc -c -fpic UART.cpp UART_wrap.cxx -I/tools/ic/python310/include/python3.10
+UART.cpp: In member function 'virtual void UART::run()':
+UART.cpp:65:26: warning: format '%c' expects argument of type 'int', but argument 3 has type 'long int' [-Wformat=]
+   65 |             fprintf(fp,"%c", this->get_peripherals_bus_wdata());
+      |                         ~^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                          |                                  |
+      |                          int                                long int
+      |                         %ld
+gcc -shared  ../Device/Device.o UART.o UART_wrap.o -o _UART_Emulator.so -lstdc++
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim/src/UART'
+make: Leaving directory '/workdir/gitee_toolchain/kuiloong-sim'
