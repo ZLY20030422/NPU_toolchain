@@ -10,8 +10,9 @@
 // Implementations are compiled once by acenn/wrapper/npu_wapper_if.cpp.
 // Keep declarations here to avoid including definition-style ACENN headers in
 // the test translation unit and creating duplicate linker symbols.
-int8_t *Matmul(int8_t *input_blockA, int8_t *input_blockB,
-               int M, int K, int N, int cutbit);
+int8_t *Gemm_i8_unpadded_packedB(int8_t *input_blockA, int8_t *input_blockB,
+                                 int16_t *input_bias, int M, int K, int N,
+                                 int16_t cutbit);
 int8_t *Conv2d(int8_t *input_block, int8_t *kernel_block, int16_t *bias,
                int32_t out_C, int32_t in_C, int32_t in_H, int32_t in_W,
                int32_t kernel_H, int32_t Stride, int32_t padding, int32_t Cutbit);
@@ -70,7 +71,7 @@ static bool run_matmul_case(int M, int K, int N)
     uint32_t ref_cycles = (uint32_t)time() - ref_begin;
 
     uint32_t sau_begin = (uint32_t)time();
-    int8_t *output = Matmul(a, b, M, K, N, 0);
+    int8_t *output = Gemm_i8_unpadded_packedB(a, b, NULL, M, K, N, 0);
     kuiloong_ace_sau_wait_idle();
     uint32_t sau_cycles = (uint32_t)time() - sau_begin;
     int mismatches = 0;
@@ -92,7 +93,7 @@ static bool run_matmul_case(int M, int K, int N)
     free(b);
     free(golden);
     if (output != NULL) free(output);
-    // Matmul owns A conditionally in the current ACENN ABI; do not double-free it.
+    // The selected GEMM ABI owns A; do not double-free it.
     return mismatches == 0;
 }
 
