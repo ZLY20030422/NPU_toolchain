@@ -1,0 +1,44 @@
+First fit Initializing heap...
+
+ff_malloc addr: 200eeff0, size: 4096, header: 200EEFE0, true_size: 257 headers
+→ Block range: 200EEFF0 - 200EFFEF (next block header starts at: 200EFFF0)
+ff_malloc addr: 200ee6e0, size: 2304, header: 200EE6D0, true_size: 145 headers
+→ Block range: 200EE6E0 - 200EEFDF (next block header starts at: 200EEFE0)
+ff_malloc addr: 200ee6b0, size: 32, header: 200EE6A0, true_size: 3 headers
+→ Block range: 200EE6B0 - 200EE6CF (next block header starts at: 200EE6D0)
+ff_malloc addr: 200ed6a0, size: 4096, header: 200ED690, true_size: 257 headers
+→ Block range: 200ED6A0 - 200EE69F (next block header starts at: 200EE6A0)
+ff_malloc addr: 200ec690, size: 4096, header: 200EC680, true_size: 257 headers
+→ Block range: 200EC690 - 200ED68F (next block header starts at: 200ED690)
+ff_malloc addr: 200eb280, size: 5120, header: 200EB270, true_size: 321 headers
+→ Block range: 200EB280 - 200EC67F (next block header starts at: 200EC680)
+ff_free addr: 200eb280
+CONV_RESULT C=16 H=16 W=16 p=1 s=1 OUT=16x16 BUS_EFF=16/16 REF_CYCLES=182682 SAU_CYCLES=42760 PASS mismatches=0
+ff_free addr: 200eeff0
+ff_free addr: 200ee6e0
+ff_free addr: 200ee6b0
+ff_free addr: 200ed6a0
+ff_free addr: 200ec690
+ff_malloc addr: 200eeff0, size: 4096, header: 200EEFE0, true_size: 257 headers
+→ Block range: 200EEFF0 - 200EFFEF (next block header starts at: 200EFFF0)
+ff_malloc addr: 200ee6e0, size: 2304, header: 200EE6D0, true_size: 145 headers
+→ Block range: 200EE6E0 - 200EEFDF (next block header starts at: 200EEFE0)
+ff_malloc addr: 200ee6b0, size: 32, header: 200EE6A0, true_size: 3 headers
+→ Block range: 200EE6B0 - 200EE6CF (next block header starts at: 200EE6D0)
+ff_malloc addr: 200ee2a0, size: 1024, header: 200EE290, true_size: 65 headers
+→ Block range: 200EE2A0 - 200EE69F (next block header starts at: 200EE6A0)
+ff_malloc addr: 200ede90, size: 1024, header: 200EDE80, true_size: 65 headers
+→ Block range: 200EDE90 - 200EE28F (next block header starts at: 200EE290)
+ff_malloc addr: 200eab80, size: 13056, header: 200EAB70, true_size: 817 headers
+→ Block range: 200EAB80 - 200EDE7F (next block header starts at: 200EDE80)
+ff_malloc addr: 200ea370, size: 2048, header: 200EA360, true_size: 129 headers
+→ Block range: 200EA370 - 200EAB6F (next block header starts at: 200EAB70)
+ff_free addr: 200eab80
+ff_free addr: 200ea370
+CONV_RESULT C=16 H=16 W=16 p=1 s=2 OUT=8x8 BUS_EFF=16/16 REF_CYCLES=47278 SAU_CYCLES=64750 PASS mismatches=0
+ff_free addr: 200eeff0
+ff_free addr: 200ee6e0
+ff_free addr: 200ee6b0
+ff_free addr: 200ee2a0
+ff_free addr: 200ede90
+OPERATOR_TASK_FINAL PASS

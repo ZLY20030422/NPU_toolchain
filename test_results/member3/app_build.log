@@ -1,0 +1,169 @@
+make: Entering directory '/workdir/gitee_toolchain/kuiloong-NN/test/software/app'
+make all -B
+make[1]: Entering directory '/workdir/gitee_toolchain/kuiloong-NN/test/software/app'
+mkdir -p ./build
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib operator_tasks/member3_conv_aligned_p1.cpp -o operator_tasks/member3_conv_aligned_p1.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/buddy.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/buddy.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/ctrl_reg.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/ctrl_reg.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/first_fit.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/first_fit.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/malloc.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/malloc.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/printf.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/printf.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/slab.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/slab.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/uart.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/uart.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/conv_specialized.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/conv_specialized.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/npu_wapper_if.cpp -o /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/npu_wapper_if.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -c -MD -MF /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/acenn.d -Os -ffreestanding -nostdlib -ffunction-sections -fdata-sections -I/workdir/gitee_toolchain/kuiloong-NN/acenn -I/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib /workdir/gitee_toolchain/kuiloong-NN/test/software/app/start.S -o /workdir/gitee_toolchain/kuiloong-NN/test/software/app/start.o  -D AA -D BB
+riscv32-unknown-linux-gnu-gcc -mabi=ilp32 -march=rv32imc_xcvnn_zicsr -MD -Os -ffreestanding -nostdlib -Wl,-Bstatic,-T,/workdir/gitee_toolchain/kuiloong-NN/test/software/app/scripts/firmware.lds,-Map,/workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.map,--strip-debug  -Xlinker -verbose -ffunction-sections -fdata-sections -Wl,--gc-sections -o /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.elf operator_tasks/member3_conv_aligned_p1.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/buddy.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/ctrl_reg.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/first_fit.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/malloc.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/printf.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/slab.o /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/uart.o /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/conv_specialized.o /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/npu_wapper_if.o /workdir/gitee_toolchain/kuiloong-NN/test/software/app/start.o -lm -lc -lgcc
+GNU ld (GNU Binutils) 2.42.50.20240416
+  Supported emulations:
+   elf32lriscv
+   elf32lriscv_ilp32f
+   elf32lriscv_ilp32
+   elf64lriscv
+   elf64lriscv_lp64f
+   elf64lriscv_lp64
+   elf32briscv
+   elf32briscv_ilp32f
+   elf32briscv_ilp32
+   elf64briscv
+   elf64briscv_lp64f
+   elf64briscv_lp64
+using external linker script:
+==================================================
+/*
+refer to https://github.com/hubbsvtgc/LearnRISC-V/blob/609cee346609f14d2f74aea823dd1655e3cd4300/tools/hifive1-revb-rom.lscript#L15
+*/
+
+/* Comments here */
+OUTPUT_ARCH("riscv")
+
+/* Entry point */
+ENTRY(_start)
+
+/* Memory Layout */
+MEMORY
+{
+	rom (x!raiw) : ORIGIN = 0x00000000, LENGTH = 32k
+	ram (rw!xai) : ORIGIN = 0x20000000, LENGTH = 4096k
+}
+
+SECTIONS
+{
+	. = 0x00000000;
+	__text_start__ = .;
+	.text :
+	{
+		KEEP(*(.start))
+		*(.text*)
+	} > rom
+	. = ALIGN(4);
+
+	__rodata_start__ = .;
+	.rodata :
+	{
+		*(.rodata .rodata.* .gnu.linkonce.r.*)    
+	} > ram
+	. = ALIGN(4);
+	__rodata_end__ = .;
+
+	.eh_frame_hdr   : 
+	{ *(.eh_frame_hdr) *(.eh_frame_entry .eh_frame_entry.*) } > ram
+
+	.eh_frame       : ONLY_IF_RO 
+	{ KEEP (*(.eh_frame)) *(.eh_frame.*) } > ram
+
+	.eh_frame       : ONLY_IF_RW 
+	{ KEEP (*(.eh_frame)) *(.eh_frame.*) } > ram
+
+	__data_start__ = .;
+	.data :
+	{
+		*(.data .data.* .gnu.linkonce.d.*)    
+	} > ram
+	. = ALIGN(4);
+	__data_end__ = .;
+
+	__bss_start__ = .;
+	.sbss           :
+	{
+		*(.dynsbss)
+		*(.sbss .sbss.* .gnu.linkonce.sb.*)
+		*(.scommon)
+	} > ram
+	.bss            :
+	{
+	*(.dynbss)
+	*(.bss .bss.* .gnu.linkonce.b.*)
+	*(COMMON)
+	. = ALIGN(. != 0 ? 32 / 8 : 1);
+	} > ram
+	. = ALIGN(32 / 8);
+	. = SEGMENT_START("ldata-segment", .);
+	. = ALIGN(32 / 8);
+	__bss_end__ = .;
+
+	/* Runtime regions required by the current First-Fit allocator. */
+	linker_system_start = ORIGIN(ram);
+	linker_system_end = __bss_end__;
+	linker_heap_start = ALIGN(__bss_end__, 16);
+	/* SAU instructions carry only a 20-bit SRAM offset and reconstruct
+	 * addresses from 0x20000000. Keep accelerator-visible allocations in
+	 * 0x20000000-0x200FFFFF instead of the top of the 4 MiB CPU SRAM. */
+	linker_heap_end = 0x200EFFFF;
+	linker_stack_end = 0x200F0000;
+
+	.comment	 : 
+	{ *(.comment)} > ram
+
+	/* Set Stack after code & data */
+	/* RISC-V ABI and the 128-bit accelerator ports both require 16-byte
+	 * alignment. The stack grows downward from this high address. */
+	linker_stack_start = 0x200FFFF0;
+
+	/DISCARD/ : { *(.note.GNU-stack) *(.gnu_debuglink) *(.gnu.lto_*) *(.riscv.attributes)}
+}
+
+==================================================
+/tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/../../../../riscv32-unknown-linux-gnu/bin/ld: mode elf32lriscv_ilp32
+attempt to open operator_tasks/member3_conv_aligned_p1.o succeeded
+operator_tasks/member3_conv_aligned_p1.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/buddy.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/buddy.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/ctrl_reg.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/ctrl_reg.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/first_fit.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/first_fit.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/malloc.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/malloc.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/printf.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/printf.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/slab.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/slab.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/uart.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/stdlib/uart.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/conv_specialized.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/conv_specialized.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/npu_wapper_if.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/acenn/wrapper/npu_wapper_if.o
+attempt to open /workdir/gitee_toolchain/kuiloong-NN/test/software/app/start.o succeeded
+/workdir/gitee_toolchain/kuiloong-NN/test/software/app/start.o
+attempt to open /tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/libm.a failed
+attempt to open /tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/../../../../riscv32-unknown-linux-gnu/lib/libm.a failed
+attempt to open /tools/ic/riscv32-glibc/sysroot/lib/libm.a failed
+attempt to open /tools/ic/riscv32-glibc/sysroot/usr/lib/libm.a succeeded
+/tools/ic/riscv32-glibc/sysroot/usr/lib/libm.a
+attempt to open /tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/libc.a failed
+attempt to open /tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/../../../../riscv32-unknown-linux-gnu/lib/libc.a failed
+attempt to open /tools/ic/riscv32-glibc/sysroot/lib/libc.a failed
+attempt to open /tools/ic/riscv32-glibc/sysroot/usr/lib/libc.a succeeded
+/tools/ic/riscv32-glibc/sysroot/usr/lib/libc.a
+attempt to open /tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/libgcc.a succeeded
+/tools/ic/riscv32-glibc/lib/gcc/riscv32-unknown-linux-gnu/14.1.0/libgcc.a
+riscv32-unknown-linux-gnu-objcopy -O binary /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.elf /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.bin
+riscv32-unknown-linux-gnu-objdump -d -a /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.elf > /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.txt
+python3 /workdir/gitee_toolchain/kuiloong-NN/test/software/app/scripts/make_instr_hex.py /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.bin 65536 0x00000000 > ./build/instruction.hex
+python3 /workdir/gitee_toolchain/kuiloong-NN/test/software/app/scripts/make_mem_hex.py /workdir/gitee_toolchain/kuiloong-NN/test/software/app/build/firmware.bin 65536 0x20000000 > ./build/memory.hex
+make[1]: Leaving directory '/workdir/gitee_toolchain/kuiloong-NN/test/software/app'
+python3 scripts/split_firmware_bin.py 
+# make move
+make: Leaving directory '/workdir/gitee_toolchain/kuiloong-NN/test/software/app'

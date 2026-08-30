@@ -1,0 +1,13 @@
+Running simulation case: gcc_backend
+🐱--VEU Unit has been initialized.
+🐱--VEU Unit ID is : 1
+🐱--VEU Unit has been initialized.
+🐱--VEU Unit ID is : 1
+
+ ------------ Simulator Running time:------------
+VEU running time:  5400.0
+SAU running time:  6528
+CPU running time:  657712
+Total running time:  669640.0
+------------ Simulator Running Over ------------
+encounter ebreak 00100073
