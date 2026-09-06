@@ -36,6 +36,19 @@ static inline int8_t DwconvSaturateI8(int32_t value)
     return (int8_t)value;
 }
 
+static inline int32_t DwconvFloorShift(int32_t value, int32_t cutbit)
+{
+    if (cutbit <= 0)
+    {
+        return value;
+    }
+    if (cutbit >= 31)
+    {
+        return value < 0 ? -1 : 0;
+    }
+    return value >> cutbit;
+}
+
 static inline bool DwconvOutputShape(int32_t in_H, int32_t in_W,
                                      int32_t Stride, int32_t padding,
                                      int32_t *out_H, int32_t *out_W)
@@ -45,13 +58,6 @@ static inline bool DwconvOutputShape(int32_t in_H, int32_t in_W,
     if (in_H <= 0 || in_W <= 0 || Stride <= 0 || padding < 0)
     {
         return false;
-    }
-
-    if (Stride == 2 && padding == 0)
-    {
-        *out_H = (in_H - 1) / Stride + 1;
-        *out_W = (in_W - 1) / Stride + 1;
-        return true;
     }
 
     const int32_t numerator_H = in_H + 2 * padding - kernel_H;
@@ -152,7 +158,8 @@ int8_t *Dwconv3x3CpuFallback(int8_t *input_blockA, int in_C, int in_H, int in_W,
                              bool free_input = true)
 {
     if (input_blockA == NULL || kernel_block == NULL ||
-        in_C <= 0 || in_H <= 0 || in_W <= 0 || Stride <= 0 || padding < 0)
+        in_C <= 0 || in_H <= 0 || in_W <= 0 || Stride <= 0 || padding < 0 ||
+        Cutbit < 0 || Cutbit > 31)
     {
         ACENN_DEBUG("Dwconv3x3CpuFallback: invalid parameters");
         return NULL;
@@ -209,7 +216,7 @@ int8_t *Dwconv3x3CpuFallback(int8_t *input_blockA, int in_C, int in_H, int in_W,
                                (int32_t)kernel[kh * kernel_W + kw];
                     }
                 }
-                out[oh * out_W + ow] = DwconvSaturateI8(acc >> Cutbit);
+                out[oh * out_W + ow] = DwconvSaturateI8(DwconvFloorShift(acc, Cutbit));
             }
         }
     }
@@ -345,7 +352,8 @@ static inline int8_t *DwconvImpl(int8_t *input_blockA, int in_C, int in_H, int i
 
     if (input_blockA == NULL || kernel_block == NULL ||
         in_C <= 0 || in_H <= 0 || in_W <= 0 ||
-        (Stride != 1 && Stride != 2) || (padding != 0 && padding != 1))
+        (Stride != 1 && Stride != 2) || (padding != 0 && padding != 1) ||
+        Cutbit < 0 || Cutbit > 31)
     {
         ACENN_DEBUG("Dwconv: invalid parameters");
         return NULL;

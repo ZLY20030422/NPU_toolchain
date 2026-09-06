@@ -208,7 +208,7 @@ extern "C" {
 		ACENN_DEBUG("Addr:(input,kernel,bias)=(%p,%p,%p)", (void*)input, (void*)kernel, (void*)bias);
 
 		if (kernel_H == 1 && kernel_W == 1){
-			if (in_H == 1) {
+			if (in_H == 1 && pad_H == 0 && pad_W == 0) {
 				if (in_C >= 16 && out_C >= 16) {
 					ACENN_DEBUG("Conv kernel is 1x1 on 1D input, using PointwiseConv1d_gemm");
 					int8_t *result = PointwiseConv1d_gemm(input, kernel, bias, out_C, in_C, in_W, cutbit);
@@ -223,7 +223,8 @@ extern "C" {
 			}
 			ACENN_DEBUG("Conv kernel is 1x1, using PWfunc");
 			// 对于1x1卷积，可以转换为Gemm操作
-			int8_t *result = Pwconv(input, kernel, out_C, in_C, in_H, in_W, bias, stride, cutbit);
+			int8_t *result = Pwconv2d(input, kernel, out_C, in_C, in_H, in_W,
+			                             bias, stride, pad_H, pad_W, cutbit);
 			return result;
 		}
 		else if (kernel_H == 1 && kernel_W > 1){
@@ -329,7 +330,7 @@ extern "C" {
 		ACENN_DEBUG("Addr:(input,kernel)=(%p,%p)", (void*)input, (void*)kernel);
 
 		if (kernel_H == 1 && kernel_W == 1){
-			if (in_H == 1) {
+			if (in_H == 1 && pad_H == 0 && pad_W == 0) {
 				if (in_C >= 16 && out_C >= 16) {
 					ACENN_DEBUG("Conv kernel is 1x1 on 1D input, using PointwiseConv1d_gemm");
 					int8_t *result = PointwiseConv1d_gemm(input, kernel, nullptr, out_C, in_C, in_W, cutbit);
@@ -344,7 +345,8 @@ extern "C" {
 			}
 			ACENN_DEBUG("Conv kernel is 1x1, using PWfunc");
 			// 对于1x1卷积，可以转换为Gemm操作
-			int8_t *result = Pwconv(input, kernel, out_C, in_C, in_H, in_W, nullptr, stride, cutbit);
+			int8_t *result = Pwconv2d(input, kernel, out_C, in_C, in_H, in_W,
+			                             nullptr, stride, pad_H, pad_W, cutbit);
 			return result;
 		}
 		else if (kernel_H == 1 && kernel_W > 1){

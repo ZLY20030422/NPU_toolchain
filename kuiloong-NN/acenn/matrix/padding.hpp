@@ -3,6 +3,7 @@
 #define __MATRIX_PADDING_HPP__
 
 #include "stdint.h"
+#include <stdlib.h>
 #include "common/common.hpp"
 #include "common/xcvnn.hpp"
 
@@ -32,6 +33,88 @@ static inline int32_t PaddingNpuInputPitch(int32_t in_W, int32_t out_W_pitch,
     const int32_t logical_padded_W = in_W + 2 * padding;
     const int32_t npu_required_W = (out_W_pitch - 1) * stride + kernel_W;
     return PaddingRoundUp(PaddingMaxInt(logical_padded_W, npu_required_W), align);
+}
+
+// General compact NCHW padding operator.  This is the semantic public API;
+// PaddingTile below remains the pitch-aware VEU staging helper used by SAU
+// convolution kernels.
+static inline bool Padding2dOutputShape(int32_t in_H, int32_t in_W,
+                                        int32_t pad_top, int32_t pad_bottom,
+                                        int32_t pad_left, int32_t pad_right,
+                                        int32_t *out_H, int32_t *out_W)
+{
+    if (in_H <= 0 || in_W <= 0 || pad_top < 0 || pad_bottom < 0 ||
+        pad_left < 0 || pad_right < 0 || out_H == NULL || out_W == NULL)
+    {
+        return false;
+    }
+    *out_H = in_H + pad_top + pad_bottom;
+    *out_W = in_W + pad_left + pad_right;
+    return *out_H > 0 && *out_W > 0;
+}
+
+bool Padding2d(const int8_t *input, int8_t *output,
+               int32_t in_C, int32_t in_H, int32_t in_W,
+               int32_t pad_top, int32_t pad_bottom,
+               int32_t pad_left, int32_t pad_right,
+               int8_t value)
+{
+    int32_t out_H = 0;
+    int32_t out_W = 0;
+    if (input == NULL || output == NULL || in_C <= 0 ||
+        !Padding2dOutputShape(in_H, in_W, pad_top, pad_bottom,
+                              pad_left, pad_right, &out_H, &out_W))
+    {
+        return false;
+    }
+
+    for (int32_t c = 0; c < in_C; ++c)
+    {
+        int8_t *out_ch = output + (uintptr_t)c * out_H * out_W;
+        for (int32_t i = 0; i < out_H * out_W; ++i)
+        {
+            out_ch[i] = value;
+        }
+        const int8_t *in_ch = input + (uintptr_t)c * in_H * in_W;
+        for (int32_t h = 0; h < in_H; ++h)
+        {
+            const int8_t *in_row = in_ch + (uintptr_t)h * in_W;
+            int8_t *out_row = out_ch + (uintptr_t)(h + pad_top) * out_W + pad_left;
+            for (int32_t w = 0; w < in_W; ++w)
+            {
+                out_row[w] = in_row[w];
+            }
+        }
+    }
+    return true;
+}
+
+int8_t *Padding2dAlloc(const int8_t *input,
+                       int32_t in_C, int32_t in_H, int32_t in_W,
+                       int32_t pad_top, int32_t pad_bottom,
+                       int32_t pad_left, int32_t pad_right,
+                       int8_t value)
+{
+    int32_t out_H = 0;
+    int32_t out_W = 0;
+    if (input == NULL || in_C <= 0 ||
+        !Padding2dOutputShape(in_H, in_W, pad_top, pad_bottom,
+                              pad_left, pad_right, &out_H, &out_W))
+    {
+        return NULL;
+    }
+    int8_t *output = (int8_t *)malloc((uintptr_t)in_C * out_H * out_W);
+    if (output == NULL)
+    {
+        return NULL;
+    }
+    if (!Padding2d(input, output, in_C, in_H, in_W,
+                   pad_top, pad_bottom, pad_left, pad_right, value))
+    {
+        free(output);
+        return NULL;
+    }
+    return output;
 }
 
 void Padding(int8_t *input_block, int8_t *output_vector, int in_C, int in_H, int in_W)

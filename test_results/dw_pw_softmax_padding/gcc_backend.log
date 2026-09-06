@@ -1,0 +1,123 @@
+First fit Initializing heap...
+
+DW_PW_SOFTMAX_PADDING_SUITE_BEGIN cases=10
+PADDING_RESULT pads=1,2,2,1 OUT=5x6 PASS mismatches=0
+ff_malloc addr: 200eff30, size: 189, header: 200EFF20, true_size: 13 headers
+→ Block range: 200EFF30 - 200EFFEF (next block header starts at: 200EFFF0)
+get in DW conv
+ff_malloc addr: 200efeb0, size: 105, header: 200EFEA0, true_size: 8 headers
+→ Block range: 200EFEB0 - 200EFF1F (next block header starts at: 200EFF20)
+ff_malloc addr: 200efd20, size: 384, header: 200EFD10, true_size: 25 headers
+→ Block range: 200EFD20 - 200EFE9F (next block header starts at: 200EFEA0)
+ff_malloc addr: 200ef710, size: 1536, header: 200EF700, true_size: 97 headers
+→ Block range: 200EF710 - 200EFD0F (next block header starts at: 200EFD10)
+ff_malloc addr: 200ef550, size: 432, header: 200EF540, true_size: 28 headers
+→ Block range: 200EF550 - 200EF6FF (next block header starts at: 200EF700)
+ff_malloc addr: 200ef4e0, size: 96, header: 200EF4D0, true_size: 7 headers
+→ Block range: 200EF4E0 - 200EF53F (next block header starts at: 200EF540)
+ff_free addr: 200ef4e0
+ff_free addr: 200ef550
+ff_free addr: 200ef710
+ff_free addr: 200efd20
+ff_free addr: 200eff30
+ff_free addr: 200efeb0
+DW_RESULT C=3 H=7 W=9 p=0 s=1 OUT=5x7 CYCLES=80660 PASS mismatches=0
+Get in PW conv
+Output size: out_C=16, out_H=5, out_W=7, stride=1
+ff_malloc addr: 200efdc0, size: 560, header: 200EFDB0, true_size: 36 headers
+→ Block range: 200EFDC0 - 200EFFEF (next block header starts at: 200EFFF0)
+ff_malloc addr: 200efcb0, size: 256, header: 200EFCA0, true_size: 17 headers
+→ Block range: 200EFCB0 - 200EFDAF (next block header starts at: 200EFDB0)
+ff_malloc addr: 200efba0, size: 256, header: 200EFB90, true_size: 17 headers
+→ Block range: 200EFBA0 - 200EFC9F (next block header starts at: 200EFCA0)
+ff_free addr: 200efba0
+ff_free addr: 200efcb0
+ff_free addr: 200efdc0
+PW_RESULT IC=16 OC=16 H=5 W=7 p=0 s=1 OUT=5x7 CYCLES=74528 PASS mismatches=0
+ff_malloc addr: 200eff30, size: 189, header: 200EFF20, true_size: 13 headers
+→ Block range: 200EFF30 - 200EFFEF (next block header starts at: 200EFFF0)
+get in DW conv
+ff_malloc addr: 200efef0, size: 36, header: 200EFEE0, true_size: 4 headers
+→ Block range: 200EFEF0 - 200EFF1F (next block header starts at: 200EFF20)
+ff_malloc addr: 200efc10, size: 720, header: 200EFC00, true_size: 46 headers
+→ Block range: 200EFC10 - 200EFEDF (next block header starts at: 200EFEE0)
+ff_malloc addr: 200ef780, size: 1152, header: 200EF770, true_size: 73 headers
+→ Block range: 200EF780 - 200EFBFF (next block header starts at: 200EFC00)
+ff_malloc addr: 200ef5c0, size: 432, header: 200EF5B0, true_size: 28 headers
+→ Block range: 200EF5C0 - 200EF76F (next block header starts at: 200EF770)
+ff_malloc addr: 200ef550, size: 96, header: 200EF540, true_size: 7 headers
+→ Block range: 200EF550 - 200EF5AF (next block header starts at: 200EF5B0)
+ff_free addr: 200ef550
+ff_free addr: 200ef5c0
+ff_free addr: 200ef780
+ff_free addr: 200efc10
+ff_free addr: 200eff30
+ff_free addr: 200efef0
+DW_RESULT C=3 H=7 W=9 p=0 s=2 OUT=3x4 CYCLES=79762 PASS mismatches=0
+Get in PW conv
+ff_malloc addr: 200eff30, size: 192, header: 200EFF20, true_size: 13 headers
+→ Block range: 200EFF30 - 200EFFEF (next block header starts at: 200EFFF0)
+ff_malloc addr: 200efe20, size: 256, header: 200EFE10, true_size: 17 headers
+→ Block range: 200EFE20 - 200EFF1F (next block header starts at: 200EFF20)
+ff_malloc addr: 200efd10, size: 256, header: 200EFD00, true_size: 17 headers
+→ Block range: 200EFD10 - 200EFE0F (next block header starts at: 200EFE10)
+ff_malloc addr: 200efce0, size: 32, header: 200EFCD0, true_size: 3 headers
+→ Block range: 200EFCE0 - 200EFCFF (next block header starts at: 200EFD00)
+ff_malloc addr: 200efbd0, size: 256, header: 200EFBC0, true_size: 17 headers
+→ Block range: 200EFBD0 - 200EFCCF (next block header starts at: 200EFCD0)
+ff_free addr: 200efbd0
+ff_free addr: 200efce0
+ff_free addr: 200efd10
+ff_free addr: 200efe20
+ff_free addr: 200eff30
+PW_RESULT IC=16 OC=16 H=5 W=7 p=0 s=2 OUT=3x4 CYCLES=65348 PASS mismatches=0
+ff_malloc addr: 200eff30, size: 189, header: 200EFF20, true_size: 13 headers
+→ Block range: 200EFF30 - 200EFFEF (next block header starts at: 200EFFF0)
+get in DW conv
+ff_malloc addr: 200efe60, size: 189, header: 200EFE50, true_size: 13 headers
+→ Block range: 200EFE60 - 200EFF1F (next block header starts at: 200EFF20)
+ff_malloc addr: 200efcd0, size: 384, header: 200EFCC0, true_size: 25 headers
+→ Block range: 200EFCD0 - 200EFE4F (next block header starts at: 200EFE50)
+ff_malloc addr: 200ef6c0, size: 1536, header: 200EF6B0, true_size: 97 headers
+→ Block range: 200EF6C0 - 200EFCBF (next block header starts at: 200EFCC0)
+ff_malloc addr: 200ef500, size: 432, header: 200EF4F0, true_size: 28 headers
+→ Block range: 200EF500 - 200EF6AF (next block header starts at: 200EF6B0)
+ff_malloc addr: 200ef490, size: 96, header: 200EF480, true_size: 7 headers
+→ Block range: 200EF490 - 200EF4EF (next block header starts at: 200EF4F0)
+ff_free addr: 200ef490
+ff_free addr: 200ef500
+ff_free addr: 200ef6c0
+ff_free addr: 200efcd0
+ff_free addr: 200eff30
+ff_free addr: 200efe60
+DW_RESULT C=3 H=7 W=9 p=1 s=1 OUT=7x9 CYCLES=88190 PASS mismatches=0
+ff_malloc addr: 200efc00, size: 1008, header: 200EFBF0, true_size: 64 headers
+→ Block range: 200EFC00 - 200EFFEF (next block header starts at: 200EFFF0)
+ff_free addr: 200efc00
+PW_RESULT IC=16 OC=16 H=5 W=7 p=1 s=1 OUT=7x9 CYCLES=284110 PASS mismatches=0
+ff_malloc addr: 200eff30, size: 189, header: 200EFF20, true_size: 13 headers
+→ Block range: 200EFF30 - 200EFFEF (next block header starts at: 200EFFF0)
+get in DW conv
+ff_malloc addr: 200efee0, size: 60, header: 200EFED0, true_size: 5 headers
+→ Block range: 200EFEE0 - 200EFF1F (next block header starts at: 200EFF20)
+ff_malloc addr: 200efc00, size: 720, header: 200EFBF0, true_size: 46 headers
+→ Block range: 200EFC00 - 200EFECF (next block header starts at: 200EFED0)
+ff_malloc addr: 200ef770, size: 1152, header: 200EF760, true_size: 73 headers
+→ Block range: 200EF770 - 200EFBEF (next block header starts at: 200EFBF0)
+ff_malloc addr: 200ef5b0, size: 432, header: 200EF5A0, true_size: 28 headers
+→ Block range: 200EF5B0 - 200EF75F (next block header starts at: 200EF760)
+ff_malloc addr: 200ef540, size: 96, header: 200EF530, true_size: 7 headers
+→ Block range: 200EF540 - 200EF59F (next block header starts at: 200EF5A0)
+ff_free addr: 200ef540
+ff_free addr: 200ef5b0
+ff_free addr: 200ef770
+ff_free addr: 200efc00
+ff_free addr: 200eff30
+ff_free addr: 200efee0
+DW_RESULT C=3 H=7 W=9 p=1 s=2 OUT=4x5 CYCLES=80152 PASS mismatches=0
+ff_malloc addr: 200efeb0, size: 320, header: 200EFEA0, true_size: 21 headers
+→ Block range: 200EFEB0 - 200EFFEF (next block header starts at: 200EFFF0)
+ff_free addr: 200efeb0
+PW_RESULT IC=16 OC=16 H=5 W=7 p=1 s=2 OUT=4x5 CYCLES=73146 PASS mismatches=0
+SOFTMAX_RESULT M=2 N=5 ROW1_SUM=128 ROW2_SUM=125 PASS mismatches=0
+DW_PW_SOFTMAX_PADDING_FINAL PASS

@@ -33,6 +33,80 @@ static inline int8_t PwconvSaturate(int32_t value)
     return (int8_t)value;
 }
 
+static inline bool PwconvOutputShape(int32_t in_H, int32_t in_W,
+                                     int32_t stride, int32_t pad_H, int32_t pad_W,
+                                     int32_t *out_H, int32_t *out_W)
+{
+    if (in_H <= 0 || in_W <= 0 || stride <= 0 || pad_H < 0 || pad_W < 0 ||
+        out_H == NULL || out_W == NULL)
+    {
+        return false;
+    }
+    *out_H = (in_H + 2 * pad_H - 1) / stride + 1;
+    *out_W = (in_W + 2 * pad_W - 1) / stride + 1;
+    return *out_H > 0 && *out_W > 0;
+}
+
+// Complete semantic fallback for 1x1 convolution.  It deliberately supports
+// padding as well as stride 1/2; the SAU fast paths below are selected only for
+// the layouts that the simulator decodes natively.
+int8_t *PwconvScalar2d(int8_t *input_blockA, int8_t *kernel_block,
+                       int out_C, int in_C, int in_H, int in_W,
+                       int16_t *bias, int Stride, int pad_H, int pad_W,
+                       int cutbit)
+{
+    const int us = 16;
+    int out_H = 0;
+    int out_W = 0;
+    if (input_blockA == NULL || kernel_block == NULL || out_C <= 0 || in_C <= 0 ||
+        !PwconvOutputShape(in_H, in_W, Stride, pad_H, pad_W, &out_H, &out_W))
+    {
+        ACENN_DEBUG("PW conv scalar invalid parameters");
+        return NULL;
+    }
+
+    const int out_C_pad = ((out_C + us - 1) / us) * us;
+    const uintptr_t output_bytes = (uintptr_t)out_C_pad * out_H * out_W;
+    int8_t *output = (int8_t *)malloc(output_bytes);
+    if (output == NULL)
+    {
+        ACENN_DEBUG_LITE("PW conv scalar malloc failed, need %d bytes", (int)output_bytes);
+        return NULL;
+    }
+    for (uintptr_t i = 0; i < output_bytes; ++i)
+    {
+        output[i] = 0;
+    }
+
+    for (int oc = 0; oc < out_C; ++oc)
+    {
+        for (int oh = 0; oh < out_H; ++oh)
+        {
+            const int ih = oh * Stride - pad_H;
+            for (int ow = 0; ow < out_W; ++ow)
+            {
+                const int iw = ow * Stride - pad_W;
+                int32_t acc = bias ? (int32_t)bias[oc] : 0;
+                if (ih >= 0 && ih < in_H && iw >= 0 && iw < in_W)
+                {
+                    for (int ic = 0; ic < in_C; ++ic)
+                    {
+                        const int8_t a = input_blockA[(uintptr_t)ic * in_H * in_W +
+                                                       (uintptr_t)ih * in_W + iw];
+                        // PW kernel layout is [in_C][out_C] (C x OC), matching
+                        // the SAU B matrix consumed by the p0s1 fast path.
+                        const int8_t b = kernel_block[(uintptr_t)ic * out_C + oc];
+                        acc += (int32_t)a * (int32_t)b;
+                    }
+                }
+                output[(uintptr_t)oc * out_H * out_W + (uintptr_t)oh * out_W + ow] =
+                    PwconvSaturate(PwconvFloorShift(acc, cutbit));
+            }
+        }
+    }
+    return output;
+}
+
 static int8_t *PwconvStride2Scalar(int8_t *input_blockA, int8_t *kernel_block,
                                    int out_C, int in_C, int in_H, int in_W,
                                    int16_t *bias, int cutbit)
@@ -67,7 +141,7 @@ static int8_t *PwconvStride2Scalar(int8_t *input_blockA, int8_t *kernel_block,
                 for (int ic = 0; ic < in_C; ++ic)
                 {
                     const int8_t a = input_blockA[(uintptr_t)ic * in_H * in_W + (uintptr_t)ih * in_W + iw];
-                    const int8_t b = kernel_block[(uintptr_t)oc * in_C + ic];
+                    const int8_t b = kernel_block[(uintptr_t)ic * out_C + oc];
                     acc += (int32_t)a * (int32_t)b;
                 }
                 output_blockD[(uintptr_t)oc * out_H * out_W + (uintptr_t)oh * out_W + ow] =
@@ -176,7 +250,7 @@ static int8_t *PwconvStride2GemmTile(int8_t *input_blockA, int8_t *kernel_block,
                 {
                     for (int nr = 0; nr < valid_n; ++nr)
                     {
-                        b_row[nr] = kernel_block[(uintptr_t)(oc_base + nr) * in_C + ic];
+                        b_row[nr] = kernel_block[(uintptr_t)ic * out_C + oc_base + nr];
                     }
                     for (int nr = valid_n; nr < us; ++nr)
                     {
@@ -233,7 +307,9 @@ int8_t *Pwconv(int8_t *input_blockA, int8_t *kernel_block, int out_C, int in_C, 
 {
     const int us = 16;
     ACENN_DEBUG("Get in PW conv");
-    if (input_blockA == NULL || kernel_block == NULL)
+    if (input_blockA == NULL || kernel_block == NULL ||
+        out_C <= 0 || in_C <= 0 || in_H <= 0 || in_W <= 0 ||
+        cutbit < 0 || cutbit > 31)
     {
         ACENN_DEBUG("❌ PW conv invalid input: input=%p, kernel=%p", (void *)input_blockA, (void *)kernel_block);
         return NULL;
@@ -334,6 +410,38 @@ int8_t *Pwconv(int8_t *input_blockA, int8_t *kernel_block, int out_C, int in_C, 
     free(padded_output_row);
     free(padded_input_row);
     return output_blockD;
+}
+
+// Public general 1x1 operator used by the wrapper.  Symmetric/asymmetric
+// zero-padding is implemented by the scalar semantic path; p0s1/p0s2 retain
+// the SAU implementations above.
+int8_t *Pwconv2d(int8_t *input_blockA, int8_t *kernel_block,
+                  int out_C, int in_C, int in_H, int in_W,
+                  int16_t *bias, int Stride, int pad_H, int pad_W,
+                  int cutbit)
+{
+    if (Stride != 1 && Stride != 2)
+    {
+        ACENN_DEBUG("PW conv unsupported stride: %d", Stride);
+        return NULL;
+    }
+    if (pad_H < 0 || pad_W < 0)
+    {
+        ACENN_DEBUG("PW conv invalid padding: (%d,%d)", pad_H, pad_W);
+        return NULL;
+    }
+    if (cutbit < 0 || cutbit > 31)
+    {
+        ACENN_DEBUG("PW conv invalid cutbit: %d", cutbit);
+        return NULL;
+    }
+    if (pad_H == 0 && pad_W == 0)
+    {
+        return Pwconv(input_blockA, kernel_block, out_C, in_C, in_H, in_W,
+                      bias, Stride, cutbit);
+    }
+    return PwconvScalar2d(input_blockA, kernel_block, out_C, in_C, in_H, in_W,
+                          bias, Stride, pad_H, pad_W, cutbit);
 }
 
 #endif
