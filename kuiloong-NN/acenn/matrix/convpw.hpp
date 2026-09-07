@@ -153,6 +153,10 @@ static int8_t *PwconvStride2Scalar(int8_t *input_blockA, int8_t *kernel_block,
     return output_blockD;
 }
 
+// 【汇报重点：PW 卷积就是矩阵乘】
+// 1x1 卷积没有空间卷积核，可把每个输出像素视为 GEMM 的一行：
+// A[输出位置, C] x B[C, OC] = D[输出位置, OC]。
+// stride=2 只改变 A 的采样位置 (ih,iw)=(2*oh,2*ow)，不改变权重布局。
 static int8_t *PwconvStride2GemmTile(int8_t *input_blockA, int8_t *kernel_block,
                                      int out_C, int in_C, int in_H, int in_W,
                                      int16_t *bias, int cutbit)
@@ -359,6 +363,10 @@ int8_t *Pwconv(int8_t *input_blockA, int8_t *kernel_block, int out_C, int in_C, 
         return NULL;
     }
 
+    // 【汇报重点：PW 的 SAU 配置】
+    // conv_kernel=1、register_mode=0 选择 pointwise/GEMM 数据通路；
+    // flow_times=ceil(C/16) 表示一次输出需要累加多少个输入通道块。
+    // 权重按 [C][OC] 存储，因此 K 方向沿输入通道累加，OC 按 16 路并行输出。
     uint32_t ins1, ins2, ins3, ins4, ins5, ins6, ins7, ins8;
     uint32_t a_addr, b_addr, d_addr;
     uint32_t a_ch, k_ch, d_ch, a_x, k_x, d_x;
@@ -397,6 +405,8 @@ int8_t *Pwconv(int8_t *input_blockA, int8_t *kernel_block, int out_C, int in_C, 
                 ins6 = a_addr & 0xFFFFF;
                 ins5 = b_addr & 0xFFFFF;
                 ins7 = (1 & 0x1) | ((id & 0xFF) << 1) | ((d_addr & 0xFFFFF) << 9);
+                // ins1/2 和 ins3/4 是整层复用的几何配置；循环内只更新地址，
+                // 最后写含 start 位的 ins7/8，启动当前 (oh, oc-block, ow-block)。
                 kuiloong_ace_sau_wait_idle();
                 __kuiloong_ace_msetins3(ins5, ins6);
                 __kuiloong_ace_msetins4(ins7, ins8);
@@ -412,9 +422,10 @@ int8_t *Pwconv(int8_t *input_blockA, int8_t *kernel_block, int out_C, int in_C, 
     return output_blockD;
 }
 
-// Public general 1x1 operator used by the wrapper.  Symmetric/asymmetric
-// zero-padding is implemented by the scalar semantic path; p0s1/p0s2 retain
-// the SAU implementations above.
+// 【汇报重点：PW 快慢路径的边界】
+// 无 padding 时走上面的 SAU/GEMM 快路径；有 padding 时，1x1 卷积边界位置
+// 应只输出 bias（输入落在补零区）。当前 SAU 地址生成不能凭空合成这圈 halo，
+// 因而统一走语义完整的标量路径，优先保证对齐/非对齐尺寸下结果正确。
 int8_t *Pwconv2d(int8_t *input_blockA, int8_t *kernel_block,
                   int out_C, int in_C, int in_H, int in_W,
                   int16_t *bias, int Stride, int pad_H, int pad_W,

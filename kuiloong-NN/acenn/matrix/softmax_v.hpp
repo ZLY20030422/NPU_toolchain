@@ -351,6 +351,10 @@ static inline int8_t SoftmaxPreprocessAccToI8(int32_t acc, int input_div_shift) 
 }
 
 
+// 【汇报重点：整数 Softmax 的三阶段】
+// 逐行求最大值 -> LUT 近似 exp -> 除以 row_sum 得到 q0.7 概率。
+// 减去最大值既避免指数范围溢出，也把 LUT 输入固定映射到 [-255,0]；
+// exp_buf 只保存当前行，因此 workspace 只需 M+N，而不是 M*N。
 // 核心 Softmax：输入已经是 int8 logits。
 // input_vector:  [M,N]，每行做一次 softmax。
 // output_vector: [M,N]，输出 q0.7 概率，范围 [0,127]。
@@ -437,7 +441,8 @@ void Softmax8_out_runtime(
 
         // Step 3: row-wise 归一化。
         // out = round(exp * 127 / row_sum)
-        // 用 + (row_sum >> 1) 实现 round-to-nearest。
+        // 用 + (row_sum >> 1) 实现 round-to-nearest。各元素独立取整，
+        // 因此一行输出之和允许在 127 附近有少量量化误差，并非必须严格等于 127。
         for (int i = 0; i < N; ++i) {
             uint32_t numerator = (uint32_t)exp_buf[i] * 127u + (row_sum >> 1);
             output_vector[j * N + i] = (int8_t)(numerator / row_sum);

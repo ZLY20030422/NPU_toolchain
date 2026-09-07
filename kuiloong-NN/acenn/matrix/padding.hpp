@@ -35,9 +35,10 @@ static inline int32_t PaddingNpuInputPitch(int32_t in_W, int32_t out_W_pitch,
     return PaddingRoundUp(PaddingMaxInt(logical_padded_W, npu_required_W), align);
 }
 
-// General compact NCHW padding operator.  This is the semantic public API;
-// PaddingTile below remains the pitch-aware VEU staging helper used by SAU
-// convolution kernels.
+// 【汇报重点：两类 padding 不要混淆】
+// Padding2d 是用户可见的“逻辑 padding”：输出仍是紧凑 NCHW，四周填指定值。
+// PaddingTile 是卷积内部的“物理 staging”：除逻辑 halo 外，还把每行 pitch
+// 补齐到硬件要求的 16 字节，供 SAU/VEU 安全、连续地访问。
 static inline bool Padding2dOutputShape(int32_t in_H, int32_t in_W,
                                         int32_t pad_top, int32_t pad_bottom,
                                         int32_t pad_left, int32_t pad_right,
@@ -68,6 +69,8 @@ bool Padding2d(const int8_t *input, int8_t *output,
         return false;
     }
 
+    // 先把整个输出平面填成 padding 值，再把输入复制到 (pad_top,pad_left)。
+    // 这样天然支持上下左右不同的非对称 padding。
     for (int32_t c = 0; c < in_C; ++c)
     {
         int8_t *out_ch = output + (uintptr_t)c * out_H * out_W;
@@ -222,9 +225,9 @@ static inline void PaddingTileCpuRow(int8_t *input_block, int8_t *out_row,
 void PaddingTile(int8_t *input_block, int8_t *output_vector, int in_C, int in_H, int in_W,
                  int padded_row_start, int tile_H, int padding, int tile_W_pitch)
 {
-    // Non-128-bit logical rows can start on a different lane for each
-    // channel/row.  Use an explicit copy so tail lanes are always zero and
-    // never leak into the following convolution window.
+    // 【汇报重点：非对齐宽度为什么单独处理】
+    // 当 in_W 不是 16 的倍数时，相邻行/通道在向量寄存器中的起始 lane 不同。
+    // 显式逐行复制并清零尾部，避免向量读越过本行，把下一行数据误带入卷积窗。
     if ((in_W & 15) != 0 || (padding != 0 && padding != 1))
     {
         for (int j = 0; j < in_C; ++j)
@@ -281,6 +284,8 @@ void PaddingTile(int8_t *input_block, int8_t *output_vector, int in_C, int in_H,
                 scalar_cfg = true;
             }
 
+            // VEU 地址向下对齐到 16 字节，misalign 记录真实行首位于哪个 lane；
+            // slideup/slidedown 再把有效数据移动到“左 halo + 数据”的目标位置。
             const int row_offset = (j * in_H + input_y) * in_W;
             const int misalign = row_offset & 15;
             const int aligned_offset = row_offset - misalign;

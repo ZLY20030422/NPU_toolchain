@@ -95,6 +95,11 @@ static inline void DwconvCompactOutputTilePitch(int8_t *src, int8_t *dst,
     }
 }
 
+// 【汇报重点：DW 权重为什么要重排】
+// 模型给出的逻辑布局是 [C][3][3]，每个通道的每个 tap 只有一个权重；
+// SAU 的计算单元一次消费 us=16 个 lane，所以这里把 [C][9] 重排为
+// [9][C][us]，并将同一个标量复制到 16 个 lane。tap 放在最外层可让
+// SAU 依次读取 9 个卷积位置时地址连续；该操作只改变物理布局，不改变数值。
 static inline void DwconvReplicateKernelByVeu(int8_t *kernel_compact,
                                               int8_t *kernel_packed,
                                               int32_t channels,
@@ -452,6 +457,10 @@ static inline int8_t *DwconvImpl(int8_t *input_blockA, int in_C, int in_H, int i
         }
     }
 
+    // 【汇报重点：DW 的 SAU 配置】
+    // W 方向以 16 个 int8 为一个硬件块；stride=2 时输入地址每次跨 32 字节。
+    // register_mode=2 选择 depthwise 数据通路，conv_kernel=3 表示 3x3，
+    // stride_mode 用 0/1 编码 stride 1/2；只有存在 bias 时才启用 work_mode=2。
     int iw_bound = out_W_pitch / us;
     int a_iw_mul = stride2 ? 2 * us : us;
     int d_ih_mul = row_step;
@@ -465,6 +474,8 @@ static inline int8_t *DwconvImpl(int8_t *input_blockA, int in_C, int in_H, int i
     int32_t cutbit = Cutbit;
     int32_t stride_mode = Stride - 1;
 
+    // 两级切块：C 维切块限制片上临时空间，H 维切块限制一次滑窗高度；
+    // W 维则天然按照 us=16 的向量块发射。每个 tile 最终再压回紧凑 CHW。
     uintptr_t packed_kernel_offset = 0;
     for (int tile_c = 0; tile_c < in_C; tile_c += max_tile_C)
     {
@@ -527,6 +538,10 @@ static inline int8_t *DwconvImpl(int8_t *input_blockA, int in_C, int in_H, int i
                         uint32_t b_addr = bias_tile ? (uint32_t)(uintptr_t)(bias_tile + (uintptr_t)ic * us) : 0;
                         uint32_t d_addr = (uint32_t)(uintptr_t)(output_tile + ih * d_ih_mul * out_W_pitch + iw * us + ic * out_W_pitch * tile_H_pitch);
 
+                        // 8 个字段共同描述一次 SAU 任务：
+                        // ins1/2：算子模式、卷积核、步幅与定点截位；
+                        // ins3/4：K/A/D 三路的步长；ins5/6：权重与输入地址；
+                        // ins7/8：start、输出/偏置地址以及流水次数。
                         uint32_t ins2 = (transpose_mode & 0x03) | ((cutbit & 0x1f) << 2);
                         uint32_t ins1 = (register_mode & 0x3) | ((conv_kernel & 0x3) << 2) | ((stride_mode & 0x1) << 4) | ((shift_mode & 0x1) << 5);
                         uint32_t ins4 = (k_ch & 0xFF) | ((a_ch & 0xFF) << 8) | ((d_ch & 0xFF) << 16);
@@ -535,6 +550,8 @@ static inline int8_t *DwconvImpl(int8_t *input_blockA, int in_C, int in_H, int i
                         uint32_t ins5 = k_addr & 0xFFFFF;
                         uint32_t ins8 = (b_addr & 0xFFFFF) | ((work_mode & 0x3) << 20) | ((flow_mode & 0x3) << 22) | ((flow_times & 0x3F) << 24);
                         uint32_t ins7 = (1 & 0x1) | ((id & 0xFF) << 1) | ((d_addr & 0xFFFFF) << 9);
+                        // msetins4 中含 start 位，写入它才真正启动计算；因此必须先
+                        // 等待上一任务结束，再按“配置 -> 地址 -> 启动”的顺序发射。
                         kuiloong_ace_sau_wait_idle();
                         __kuiloong_ace_msetins1(ins1, ins2);
                         __kuiloong_ace_msetins2(ins3, ins4);

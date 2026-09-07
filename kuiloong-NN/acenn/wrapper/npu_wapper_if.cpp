@@ -208,6 +208,9 @@ extern "C" {
 		ACENN_DEBUG("Addr:(input,kernel,bias)=(%p,%p,%p)", (void*)input, (void*)kernel, (void*)bias);
 
 		if (kernel_H == 1 && kernel_W == 1){
+			// 【汇报重点：wrapper 负责“按形状选实现”】
+			// 只有 H=1 且无 padding 才能安全复用 1D 专用快路径；否则必须把
+			// pad_H/pad_W 原样交给 Pwconv2d，避免展平后静默丢失二维边界语义。
 			if (in_H == 1 && pad_H == 0 && pad_W == 0) {
 				if (in_C >= 16 && out_C >= 16) {
 					ACENN_DEBUG("Conv kernel is 1x1 on 1D input, using PointwiseConv1d_gemm");
@@ -236,7 +239,8 @@ extern "C" {
 		}
 		else if (kernel_H == kernel_W){
 			if (kernel_C == 1 && out_C == in_C) {
-				// Depthwise 卷积：每个通道独立处理
+				// Depthwise 判据：每个输入通道只有一组独立权重，且输出通道数不变；
+				// 满足该判据才分派到 DW，普通卷积不能误走此路径。
 				ACENN_DEBUG("Depthwise Conv %dx%d", kernel_H, kernel_W);
 				int8_t *result = dispatch_dwconv2d(input, in_C, in_H, in_W, kernel, kernel_H, kernel_W, bias, stride, pad_H, cutbit);
 				return result;
@@ -838,6 +842,8 @@ extern "C" {
 		ACENN_DEBUG("Get in Kui_Softmax");
 		int rows = norm_dim(M);
 		int cols = norm_dim(N);
+		// 输出由调用者接管；workspace 仅供 max_val[M] 与逐行 exp_buf[N] 复用，
+		// 所以调用结束后立即释放，不会随输出一起向上层泄漏。
 		int8_t* output = (int8_t*)malloc((size_t)rows * cols * sizeof(int8_t));
 		int8_t* workspace = (int8_t*)malloc((size_t)(rows + cols) * sizeof(int8_t));
 		if (output == nullptr || workspace == nullptr) {
@@ -850,6 +856,8 @@ extern "C" {
 			return input;
 		}
 		SoftmaxRuntimeConfig cfg;
+		// wrapper 接收的已经是 int8 logits：不再做输入除法，也不放大差值；
+		// lut_id=0 固定选择默认指数查找表，保证结果可重复。
 		cfg.diff_scale_shift = 0;
 		cfg.lut_id = 0;
 		cfg.input_div_shift = 0;
